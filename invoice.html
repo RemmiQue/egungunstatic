@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-  <meta name="description" content="Administrator-only invoice generator for Egungun of Africa." />
+  <meta name="description" content="Administrator-only invoice generator for Egungun of Lagos." />
   <title>Invoice Generator | Egungun Admin</title>
 
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -565,6 +565,184 @@
       }
       .admin-nav, .toast-zone, #authGate { display: none !important; }
     }
+
+    /* Refined commercial stationery */
+    .invoice-stage { container-type: inline-size; }
+    .invoice-shell { border: 0; border-radius: 3px; min-height: 590px; box-shadow: 0 20px 65px #0008; transition: opacity .2s; }
+    .invoice-shell.hidden { opacity: 1; transform: none; }
+    .invoice-shell.visible { transform: none; }
+    #invContent { font-family: Arial, Helvetica, sans-serif; color: #181818; }
+    .inv-header { background: #171717; color: #fff; padding: 30px 30px 26px; border-bottom: 4px solid #b89a60; gap: 18px; flex-direction: row; align-items: center; }
+    .inv-brand { font-family: 'Milchella', Georgia, serif; font-weight: 400; font-size: 25px; color: #fff; letter-spacing: .015em; line-height: 1.12; }
+    .inv-tagline { color: #d7c29a; font: 600 9px Arial,sans-serif; letter-spacing: .18em; margin-top: 10px; }
+    .inv-doc-type { text-align: right; flex-shrink: 0; }
+    .inv-doc-type h2 { font: 600 14px Arial,sans-serif; color: #fff; letter-spacing: .08em; }
+    .inv-doc-id { color: #d7c29a; font: 11px Arial,sans-serif; margin-top: 8px; overflow-wrap: anywhere; }
+    .inv-divider { margin: 0 30px; background: #e4e0d8; }
+    .inv-header + .inv-divider { display: none; }
+    .inv-info-grid { grid-template-columns: 1.25fr 1fr; padding: 27px 30px; gap: 22px 20px; }
+    .inv-info-grid > div { min-width: 0; }
+    .inv-info-grid > div:last-child { grid-column: 1 / -1; }
+    .inv-label, .inv-service-label { font: 700 10px Arial,sans-serif; letter-spacing: .12em; color: #776b57; margin-bottom: 8px; }
+    .inv-value { font: 600 14px/1.45 Arial,sans-serif; overflow-wrap: anywhere; }
+    .inv-value-sub { font: 12px/1.5 Arial,sans-serif; color: #656565; overflow-wrap: anywhere; }
+    .inv-service-block { padding: 0 30px 24px; }
+    .inv-service-text { font: 600 15px/1.5 Arial,sans-serif; overflow-wrap: anywhere; }
+    .inv-total-section { margin: 0 30px; padding: 22px 20px; background: #f5f2ec; border: 0; border-left: 3px solid #b89a60; gap: 16px; align-items: center; }
+    .inv-total-section > div:first-child { min-width: 0; }
+    .inv-total-amount { font: 700 32px/1.15 Arial,sans-serif; color: #171717; letter-spacing: -.045em; overflow-wrap: anywhere; }
+    .inv-stamp { font: 700 10px Arial,sans-serif; letter-spacing: .09em; padding: 8px 10px; border: 1px solid; border-radius: 3px; transform: none; opacity: 1; text-shadow: none; }
+    .inv-stamp.paid { color: #17633d; border-color: #a4c3ae; background: #eaf3ed; }
+    .inv-stamp.pending { color: #855b15; border-color: #d9c59b; background: #fff8e8; }
+    .inv-stamp.refunded { color: #923b35; border-color: #d9b5b1; background: #fff0ee; }
+    .stamp-anim { animation: none; }
+    .inv-notes { padding: 24px 30px; }
+    .inv-notes p { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .inv-footer { margin-top: auto; padding: 24px 30px; border-top: 1px solid #e4e0d8; gap: 8px; flex-direction: row; }
+    .inv-footer-left { font: 700 11px Arial,sans-serif; letter-spacing: 0; text-transform: none; color: #242424; }
+    .inv-footer-note { font: 10px/1.5 Arial,sans-serif; color: #666; }
+    @container (max-width: 420px) {
+      .inv-header { padding: 22px 18px; gap: 12px; }
+      .inv-brand { font-size: 19px; }
+      .inv-doc-type h2 { font-size: 11px; }
+      .inv-doc-id { font-size: 9px; }
+      .inv-info-grid, .inv-notes, .inv-footer { padding: 20px 18px; }
+      .inv-divider, .inv-total-section { margin-left: 18px; margin-right: 18px; }
+      .inv-service-block { padding: 0 18px 20px; }
+      .inv-total-amount { font-size: 27px; }
+    }
+    @media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .invoice-shell { min-height: 590px; } }
+
+    /* Modern editorial identity — restrained, high contrast, export-friendly */
+    :root { --bg:#101113; --panel-bg:#191b1e; --border:#303237; --gold:#d7c49c; --text-soft:#aeb1b8; }
+    body::before { display:none; }
+    body, .field input, .field select, .field textarea, .btn { font-family: 'Space Grotesk', Arial, sans-serif; }
+    .admin-nav { background:#101113; backdrop-filter:none; }
+    .admin-nav__brand, .sec-title, .auth-box h2 { font-family:'Space Grotesk',Arial,sans-serif; font-weight:700; letter-spacing:-.045em; }
+    .sec-title span { font-style:normal; font-weight:400; }
+    .sec-badge { font-family:inherit; letter-spacing:.12em; }
+    .form-group, .auth-box { border-radius:14px; box-shadow:none; }
+    .field input, .field select, .field textarea { background:#121316; border:1px solid #35373c; border-radius:8px; padding:12px; }
+    .amount-wrap .naira { left:12px; } .amount-wrap input { padding-left:36px; }
+    .phone-wrap select { padding:12px 8px !important; } .phone-wrap input { min-width:0; }
+    .btn, .auth-box button { border-radius:8px; text-transform:none; letter-spacing:0; }
+    .btn-primary { background:#e1d0ae; } .btn-primary:hover { background:#efdfbf; box-shadow:none; transform:none; }
+    .history-item { border-radius:10px; }
+    .invoice-shell { border-radius:0; min-height:640px; box-shadow:0 18px 45px #0005; }
+    #invContent { font-family:'Space Grotesk',Arial,sans-serif; color:#161719; }
+    .inv-header { background:#fff; color:#161719; border:0; padding:30px 32px 22px; align-items:center; gap:12px; }
+    .inv-brand-lockup { display:flex; align-items:center; gap:11px; min-width:0; }
+    .inv-monogram { width:44px; height:44px; flex:0 0 44px; background:#17181b; color:#fff; display:flex; align-items:center; justify-content:center; font:700 18px 'Space Grotesk',Arial,sans-serif; letter-spacing:-1.5px; border-radius:9px; }
+    .inv-brand { font:700 17px/1.1 'Space Grotesk',Arial,sans-serif; letter-spacing:-.045em; color:#17181b; }
+    .inv-tagline { font:500 9px/1.3 'Space Grotesk',Arial,sans-serif; color:#686b71; letter-spacing:.09em; margin-top:5px; }
+    .inv-header .inv-doc-id { color:#555960; font:500 11px/1.4 'Space Grotesk',Arial,sans-serif; margin:0; text-align:right; }
+    .inv-document-heading { padding:22px 32px 26px; border-top:1px solid #e7e7e7; }
+    .inv-document-heading .inv-kicker { font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#777; margin-bottom:7px; }
+    .inv-document-heading h2 { font:700 38px/1.08 'Space Grotesk',Arial,sans-serif; letter-spacing:-.065em; color:#17181b; }
+    .inv-total-section { order:0; margin:0 32px; padding:23px 22px; border:0; border-radius:12px; background:#191b1f; color:#fff; align-items:center; gap:12px; }
+    .inv-total-section .inv-label { color:#c4c7cc; }
+    .inv-total-amount { color:#fff; font:700 35px/1.1 'Space Grotesk',Arial,sans-serif; letter-spacing:-.045em; }
+    .inv-stamp { border:0; border-radius:20px; font:600 10px 'Space Grotesk',Arial,sans-serif; padding:8px 11px; letter-spacing:.04em; }
+    .inv-stamp.paid { background:#d8f3e5; color:#145c39; } .inv-stamp.pending { background:#f9e8bd; color:#79510b; } .inv-stamp.refunded { background:#f7dedd; color:#8c302b; }
+    .inv-info-grid { padding:27px 32px 24px; gap:20px; grid-template-columns:1fr 1fr; }
+    .inv-label,.inv-service-label { font:600 10px/1.4 'Space Grotesk',Arial,sans-serif; color:#676b72; letter-spacing:.09em; }
+    .inv-value { font:600 15px/1.4 'Space Grotesk',Arial,sans-serif; }
+    .inv-value-sub { font:400 12px/1.5 'Space Grotesk',Arial,sans-serif; }
+    .inv-divider { margin:0 32px; background:#e5e6e8; }
+    .inv-service-block { margin-top:0 !important; padding:22px 32px; }
+    .inv-service-text { font:600 16px/1.4 'Space Grotesk',Arial,sans-serif; }
+    .inv-notes { padding:0 32px 24px; }
+    .inv-footer { margin-top:auto; padding:20px 32px; border-top:1px solid #e5e6e8; border-bottom:4px solid #c6b38d; }
+    .inv-footer-left { font:600 12px 'Space Grotesk',Arial,sans-serif; }
+    .inv-footer-note { font:400 10px/1.5 'Space Grotesk',Arial,sans-serif; }
+    @container (max-width:420px) {
+      .inv-header,.inv-document-heading,.inv-info-grid,.inv-service-block,.inv-footer { padding-left:18px; padding-right:18px; }
+      .inv-notes { padding-left:18px; padding-right:18px; }
+      .inv-total-section,.inv-divider { margin-left:18px; margin-right:18px; }
+      .inv-total-section { padding:18px 15px; } .inv-total-amount { font-size:28px; }
+      .inv-document-heading h2 { font-size:32px; } .inv-brand { font-size:14px; }
+      .inv-monogram { width:36px;height:36px;flex-basis:36px;font-size:15px; }
+      .inv-header .inv-doc-id { font-size:9px; max-width:100px; overflow-wrap:anywhere; }
+    }
+    @media print { .invoice-shell { box-shadow:none; } }
+
+
+    /* Editorial stationery: no decorative cards or fabricated logo. */
+    :root { --bg:#f1f2f3; --panel-bg:#fff; --border:#dfe2e5; --text:#181a1d; --text-soft:#60666e; --gold:#24272b; --border-active:#777; }
+    .admin-nav { background:#fff; border-color:#dfe2e5; }
+    .admin-nav__brand,.sec-title,.auth-box h2 { color:#16181b; }
+    .sec-badge { color:#555b63; } .sec-badge::after { background:#dfe2e5; }
+    .field input,.field select,.field textarea,.auth-box input { background:#fafafa;color:#181a1d;border:1px solid #dfe2e5; }
+    .field select option,.history-toolbar select option { background:#fff;color:#181a1d; }
+    .btn { color:#24272b;border-color:#c8cdd2; } .btn:hover { background:#e8eaec;border-color:#8a9098; }
+    .btn-primary,.auth-box button { background:#202328;color:#fff; } .btn-primary:hover,.auth-box button:hover { background:#3c4148;color:#fff; }
+    .btn-danger { color:#a13b36; } .status-pills input:checked+label { background:#e9ecef;color:#16181b; }
+    .history-item,.auth-box { box-shadow:none; } .toast { color:#fff; } .h-actions button { border-color:#dfe2e5; }
+    .invoice-shell { min-height:680px;border:1px solid #e1e3e6;border-radius:0;box-shadow:0 12px 36px rgba(20,25,30,.08); }
+    #invContent { color:#18191b;font-family:Arial,Helvetica,sans-serif; padding:34px 34px 0; }
+    .inv-header { display:block;padding:0 0 23px;border-bottom:2px solid #202124;background:#fff; }
+    .inv-brand { font:700 31px/1.04 'Space Grotesk',Arial,sans-serif;letter-spacing:-.075em;color:#151515; }
+    .inv-brand span { font-weight:400; }
+    .inv-tagline { font:500 10px/1.5 Arial,sans-serif;letter-spacing:.16em;color:#65686b;margin-top:9px; }
+    .inv-document-heading { display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:26px 0 25px;border:0; }
+    .inv-document-heading h2 { font:400 34px/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.055em; }
+    .inv-doc-id { font:12px/1.5 Arial,sans-serif;color:#62666b;margin:0;overflow-wrap:anywhere; }
+    .inv-info-grid { padding:0 0 26px;grid-template-columns:1.15fr 1fr;gap:21px 20px; }
+    .inv-info-grid>div:last-child { grid-column:1/-1; }
+    .inv-label,.inv-service-label { font:600 10px/1.4 Arial,sans-serif;letter-spacing:.1em;color:#65686b;margin-bottom:8px; }
+    .inv-value { font:600 15px/1.4 Arial,sans-serif;color:#17191b; }
+    .inv-value-sub { font:12px/1.5 Arial,sans-serif;color:#5b6066; }
+    .inv-service-block { padding:0 0 22px;margin:0!important; }
+    .inv-service-label { padding:11px 0;border-top:1px solid #bfc3c7;border-bottom:1px solid #e2e4e6;margin:0; }
+    .inv-service-text { font:500 16px/1.5 Arial,sans-serif;margin:0;padding:17px 0 0; }
+    .inv-total-section { margin:0;padding:20px 0 23px;border:0;border-top:2px solid #202124;border-bottom:1px solid #e2e4e6;background:#fff;border-radius:0;align-items:center; }
+    .inv-total-section .inv-label { color:#65686b; }
+    .inv-total-amount { font:700 36px/1.15 'Space Grotesk',Arial,sans-serif;color:#17191b;letter-spacing:-.055em; }
+    .inv-stamp,.inv-stamp.paid,.inv-stamp.pending,.inv-stamp.refunded { background:transparent;border:0;padding:0;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.08em; }
+    .inv-stamp.paid { color:#216344; } .inv-stamp.pending { color:#875c18; } .inv-stamp.refunded { color:#a13b36; }
+    .inv-notes { padding:20px 0; }
+    .inv-footer { padding:20px 0;margin-top:auto;border:0;border-bottom:0;gap:8px; }
+    .inv-footer-left { font:600 11px Arial,sans-serif; } .inv-footer-note { font:10px/1.4 Arial,sans-serif; }
+    @container (max-width:420px) { #invContent { padding:24px 20px 0; } .inv-brand { font-size:27px; } .inv-document-heading h2 { font-size:29px; } .inv-total-amount { font-size:29px; } }
+    @media print { .invoice-shell { border:0;box-shadow:none; } }
+
+  
+    /* Frosted workspace; the exported stationery remains opaque. */
+    body { background: radial-gradient(ellipse at 8% 0%, #dce5ef 0%, transparent 48%), radial-gradient(ellipse at 95% 35%, #e8e2dc 0%, transparent 48%), #f2f4f7; background-attachment:fixed; }
+    body::before { display:none; }
+    #authGate { background:linear-gradient(145deg,#e1e8f0,#f7f5f2); }
+    .admin-nav,.form-group,.auth-box { background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.9); backdrop-filter:blur(20px) saturate(125%); -webkit-backdrop-filter:blur(20px) saturate(125%); box-shadow:0 8px 32px rgba(32,45,60,.07); }
+    .admin-nav { border-radius:0; border-bottom:1px solid rgba(100,110,125,.12); }
+    .form-group,.auth-box { border-radius:22px; }
+    .field input,.field select,.field textarea,.auth-box input { background:rgba(255,255,255,.68); border:1px solid #d8dee5; border-radius:12px; padding:12px 14px; min-height:46px; font-size:16px; }
+    .amount-wrap input { padding-left:36px; } .amount-wrap .naira { left:12px; }
+    .phone-wrap { min-width:0; } .phone-wrap input { min-width:0; } .phone-wrap select { width: min(40%,130px)!important; padding:12px 8px!important; }
+    .field input:focus,.field select:focus,.field textarea:focus { border-color:#7c8da1; box-shadow:0 0 0 3px rgba(112,135,160,.12); }
+    .btn,.status-pills label { min-height:46px; transition:background .2s,border-color .2s,box-shadow .2s,transform .2s; }
+    .btn-primary { box-shadow:0 5px 14px rgba(32,35,40,.16); }
+    .history-item { background:rgba(255,255,255,.66); border-color:#e0e5eb; }
+    .h-actions button { min-width:44px; min-height:44px; }
+    .invoice-shell { transition:opacity .25s ease,transform .25s ease; } .invoice-shell.hidden { transform:translateY(8px); }
+    .admin-wrap>* { min-width:0; } .inv-value,.inv-value-sub,.inv-service-text,.inv-total-amount,.inv-notes p { overflow-wrap:anywhere; }
+    .history-toolbar input { min-width:0; font-size:16px; } .history-toolbar select { max-width:100%; }
+    @media(max-width:1080px) { .admin-wrap { max-width:780px; } }
+    @media(max-width:600px) { .admin-wrap { padding:18px 12px 40px; gap:24px; } .form-group { padding:18px; border-radius:18px; } .admin-nav { padding:14px 16px; } .btn-group .btn { min-width:0; flex:1 1 130px; } .history-toolbar { flex-direction:column; } .h-amt { white-space:normal; overflow-wrap:anywhere; } .invoice-shell { min-height:0; } #invContent { padding:24px 20px 0; } .inv-brand { font-size:27px; } .inv-document-heading h2 { font-size:28px; } .inv-total-amount { font-size:clamp(24px,7vw,34px); } .toast-zone { right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); max-width:calc(100vw - 24px); } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+    @media print { body { background:#fff; } .form-group,.admin-nav { backdrop-filter:none; -webkit-backdrop-filter:none; } }
+
+  
+    /* Document watermark, included in image/PDF capture and printing. */
+    #invContent { position:relative; isolation:isolate; overflow:hidden; }
+    #invContent > :not(.receipt-watermark) { position:relative; z-index:1; }
+    #invContent .inv-header, #invContent .inv-service-block, #invContent .inv-total-section, #invContent .inv-notes, #invContent .inv-footer { background:transparent; }
+    .receipt-watermark { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; display:flex; flex-direction:column; justify-content:space-around; padding:12px 0; }
+    .receipt-watermark .wm-row { display:flex; flex:1; align-items:center; justify-content:space-around; gap:24px; min-height:26px; white-space:nowrap; }
+    .receipt-watermark .wm-row:nth-child(even) { transform:translateX(-24px); }
+    .receipt-watermark span { flex:none; font:500 9px/1.2 Arial,sans-serif; letter-spacing:1.4px; color:#ededed; white-space:nowrap; }
+    .inv-brand { letter-spacing:-.055em; font-size:clamp(23px,3vw,31px); }
+    .inv-tagline { text-transform:none; letter-spacing:.08em; }
+    @media print { .receipt-watermark { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+
   </style>
 </head>
 <body>
@@ -588,7 +766,7 @@
         <i class="fas fa-arrow-left"></i> EGUNGUN
       </a>
       <div class="admin-nav__meta">
-        <span class="admin-nav__pill"><span class="dot"></span> Admin Portal</span>
+        
         <button class="btn-logout" id="btnLogout">Logout</button>
       </div>
     </header>
@@ -676,7 +854,7 @@
             <div class="field full">
               <label for="serviceDesc">Service Description <span class="opt">(required)</span></label>
               <select id="serviceDesc" required>
-                <option value="" disabled selected>Select a service from the Rate Card</option>
+                <option value="" disabled selected>Select a service</option>
                 <!-- Rate Card Populated via JS -->
               </select>
               <div id="serviceHint" style="display:none; font-size:0.7rem; color:var(--gold); margin-top:4px;"></div>
@@ -712,72 +890,31 @@
           </div>
 
           <div id="invContent" style="display:none; flex-direction: column; flex: 1;">
+            <div class="receipt-watermark" aria-hidden="true"><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div><div class="wm-row"><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span><span>EGUNGUN OF LAGOS</span></div></div>
             
-            <!-- Header -->
             <div class="inv-header">
-              <div>
-                <div class="inv-brand">EGUNGUN OF AFRICA</div>
-                <div class="inv-tagline">Official Document</div>
-              </div>
-              <div class="inv-doc-type">
-                <h2>Invoice</h2>
-                <div class="inv-doc-id" id="rInvoiceNo">INV-00000000-0000</div>
-              </div>
+              <div class="inv-brand">EGUNGUN<span> OF LAGOS</span></div>
+              <div class="inv-tagline">Anxestor Global LTD</div>
             </div>
-
-            <div class="inv-divider"></div>
-
-            <!-- Info Grid -->
+            <div class="inv-document-heading">
+              <h2 id="rDocType">Invoice</h2>
+              <div class="inv-doc-id" id="rInvoiceNo">INV-00000000-0000</div>
+            </div>
             <div class="inv-info-grid">
-              <div>
-                <div class="inv-label">Billed To</div>
-                <div class="inv-value" id="rCustName">—</div>
-                <div class="inv-value-sub" id="rCustContact"></div>
-              </div>
-              <div>
-                <div class="inv-label">Date & Time</div>
-                <div class="inv-value" id="rPayDate">—</div>
-                <div class="inv-value-sub" id="rPayTime"></div>
-              </div>
-              <div>
-                <div class="inv-label">Payment Method</div>
-                <div class="inv-value" id="rMethod">—</div>
-                <div class="inv-value-sub" id="rTxRef"></div>
-              </div>
+              <div><div class="inv-label" id="rClientLabel">Billed to</div><div class="inv-value" id="rCustName">—</div><div class="inv-value-sub" id="rCustContact"></div></div>
+              <div><div class="inv-label">Date &amp; time</div><div class="inv-value" id="rPayDate">—</div><div class="inv-value-sub" id="rPayTime"></div></div>
+              <div><div class="inv-label">Payment method</div><div class="inv-value" id="rMethod">—</div><div class="inv-value-sub" id="rTxRef"></div></div>
             </div>
-
-            <div class="inv-divider"></div>
-
-            <!-- Service -->
-            <div class="inv-service-block" style="margin-top: 1.5rem;">
-              <div class="inv-service-label">Service Rendered</div>
+            <div class="inv-service-block">
+              <div class="inv-service-label">Description of service</div>
               <div class="inv-service-text" id="rService">—</div>
             </div>
-
-            <!-- Total & Stamp -->
             <div class="inv-total-section">
-              <div>
-                <div class="inv-label">Total Amount Paid</div>
-                <div class="inv-total-amount" id="rAmount">₦0.00</div>
-              </div>
-              <div class="inv-stamp" id="rStatusBadge">
-                <i class="fas fa-circle-check"></i> <span id="rStatusText">PAID</span>
-              </div>
+              <div><div class="inv-label" id="rAmountLabel">Amount due</div><div class="inv-total-amount" id="rAmount">₦0.00</div></div>
+              <div class="inv-stamp" id="rStatusBadge">PENDING</div>
             </div>
-
-            <!-- Notes -->
-            <div class="inv-notes" id="rNotesWrap" style="display:none;">
-              <div class="inv-label">Notes</div>
-              <p id="rNotes"></p>
-            </div>
-
-            <!-- Footer -->
-            <div class="inv-footer">
-              <div class="inv-footer-left">Egungunofafrica.com</div>
-              <div class="inv-footer-right">
-                <span class="inv-footer-note">Computer-generated invoice.</span>
-              </div>
-            </div>
+            <div class="inv-notes" id="rNotesWrap" style="display:none;"><div class="inv-label">Additional information</div><p id="rNotes"></p></div>
+            <div class="inv-footer"><div class="inv-footer-left">egungunofafrica.com</div><div class="inv-footer-note" id="rFooterText">Computer-generated invoice.</div></div>
           </div>
         </div>
 
@@ -1215,20 +1352,12 @@
       el.rTxRef.textContent = data.txRef ? 'Ref: ' + data.txRef : '';
       el.rService.textContent = data.serviceDesc || '—';
       
-      // Number counting animation
-      const finalAmount = data.amount;
-      let currentAmount = 0;
-      const duration = 800; // 0.8s
-      const steps = 30;
-      const increment = finalAmount / steps;
-      const timer = setInterval(() => {
-        currentAmount += increment;
-        if (currentAmount >= finalAmount) {
-          currentAmount = finalAmount;
-          clearInterval(timer);
-        }
-        el.rAmount.textContent = formatNaira(currentAmount);
-      }, duration / steps);
+      el.rAmount.textContent = formatNaira(data.amount);
+      const paid = data.status === 'paid';
+      $('#rClientLabel').textContent = paid ? 'Received from' : 'Billed to';
+      $('#rDocType').textContent = paid ? 'Payment receipt' : data.status === 'refunded' ? 'Refund record' : 'Invoice';
+      $('#rAmountLabel').textContent = paid ? 'Total Amount Received' : data.status === 'refunded' ? 'Refunded Amount' : 'Amount Due';
+      $('#rFooterText').textContent = paid ? 'Computer-generated payment receipt.' : data.status === 'refunded' ? 'Computer-generated refund record.' : 'Computer-generated invoice.';
 
       el.rStatusBadge.className = 'inv-stamp ' + data.status;
       const statusMap = {
@@ -1294,11 +1423,11 @@
       if (isEditing) {
         data.receiptNo = currentInvoice.receiptNo;
         data.generatedAt = currentInvoice.generatedAt;
-        await saveToHistory(data, true);
+        if (!await saveToHistory(data, true)) { el.btnGenerate.classList.remove('generating'); el.btnGenerate.disabled = false; return; }
       } else {
         data.receiptNo = await generateInvoiceNumber();
         data.generatedAt = new Date().toISOString();
-        await saveToHistory(data, false);
+        if (!await saveToHistory(data, false)) { el.btnGenerate.classList.remove('generating'); el.btnGenerate.disabled = false; return; }
       }
 
       // Simulate slight delay for the "magic" effect
@@ -1399,12 +1528,13 @@
       btn.innerHTML = '<span class="spin"></span>'; btn.disabled = true;
       
       try {
+        await document.fonts.ready;
         const canvas = await html2canvas(el.invoiceShell, { scale: 3, backgroundColor: '#ffffff', useCORS: true, logging: false });
         const imgData = canvas.toDataURL('image/jpeg', 0.95);
         
         const a = document.createElement('a');
         a.href = imgData;
-        a.download = `Invoice-${currentInvoice.receiptNo}.jpg`;
+        a.download = `${currentInvoice.status === 'paid' ? 'Receipt' : currentInvoice.status === 'refunded' ? 'Refund' : 'Invoice'}-${currentInvoice.receiptNo}.jpg`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1423,6 +1553,7 @@
       btn.innerHTML = '<span class="spin"></span>'; btn.disabled = true;
 
       try {
+        await document.fonts.ready;
         const canvas = await html2canvas(el.invoiceShell, { scale: 3, backgroundColor: '#ffffff', useCORS: true, logging: false });
         const imgData = canvas.toDataURL('image/jpeg', 0.95);
         const { jsPDF } = window.jspdf;
@@ -1433,7 +1564,7 @@
         let imgW = pageW - 20; let imgH = imgW * ratio;
         if (imgH > pageH - 20) { imgH = pageH - 20; imgW = imgH / ratio; }
         pdf.addImage(imgData, 'JPEG', (pageW - imgW) / 2, 10, imgW, imgH);
-        pdf.save(`Invoice-${currentInvoice.receiptNo}.pdf`);
+        pdf.save(`${currentInvoice.status === 'paid' ? 'Receipt' : currentInvoice.status === 'refunded' ? 'Refund' : 'Invoice'}-${currentInvoice.receiptNo}.pdf`);
         toast('PDF downloaded.', 'success');
       } catch (err) { 
         console.error(err);
