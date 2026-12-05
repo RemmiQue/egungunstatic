@@ -486,11 +486,6 @@
     </div>
   </div>
 
-  <div class="scroll-indicator">
-    <span class="scroll-indicator-line"></span>
-    <span><i class="fas fa-hand-peace"></i> SAY DAMN! · EGUNGUN RANDOM MOMENTS <i class="fas fa-expand-alt"></i></span>
-    <span class="scroll-indicator-line"></span>
-  </div>
 
   <!-- LIGHTBOX MODAL -->
   <div id="lightbox" class="lightbox">
@@ -544,46 +539,29 @@
   <script>
     // ==============================================
     // YOUR PROVIDED IMAGE LINKS (no captions, purely random)
-    // 37 unique images from the original list
+    // 20 unique images from the updated list
     // ==============================================
     const rawImageUrls = [
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1304-baab658.jpg/:/rs=w:1200,cg:true,m",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_6996%203.JPG/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:1200,cg:true",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_4801.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/0P3A5486-de9be19.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_2274.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1302_3039-481c383.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1273-0abae22.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_6996%203.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_7715%203.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1713%203.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1711.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_0134%203.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_0132%202.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_0103%202.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1713.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1711%203.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_7344%202.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_0190-e87b470.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_3163.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_3162.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_3164.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_4528%202.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_2216.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_2093.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_2297.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_2095.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_5679-1cb45c3.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_2210-df3549c.jpg/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_2079-657acf9.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_2080-d4475df.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1985.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1981.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1982-2a208fc.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1975-568f8a2.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1974-e590012.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1973-2458b9c.JPG/:/rs=w:1440,h:1440",
-      "https://img1.wsimg.com/isteam/ip/9f2f4b50-a608-42ab-b575-d5ceb8b84570/IMG_1971.JPG/:/rs=w:1440,h:1440"
+      "https://i.imgur.com/C33jDEP.jpg",
+      "https://i.imgur.com/HJNETA8.jpg",
+      "https://i.imgur.com/pG69q6U.jpg",
+      "https://i.imgur.com/1gCMBuh.jpg",
+      "https://i.imgur.com/6zqO1Ou.jpg",
+      "https://i.imgur.com/sH7N2hK.jpg",
+      "https://i.imgur.com/hDpOqyf.jpg",
+      "https://i.imgur.com/9GS0XHs.jpg",
+      "https://i.imgur.com/zg0BCBI.jpg",
+      "https://i.imgur.com/ig9CKm4.jpg",
+      "https://i.imgur.com/dmmKkl7.jpg",
+      "https://i.imgur.com/CiChY3a.jpg",
+      "https://i.imgur.com/fkTsxLw.jpg",
+      "https://i.imgur.com/O8jYRT9.jpg",
+      "https://i.imgur.com/S06rKQN.jpg",
+      "https://i.imgur.com/hA6xE3D.jpg",
+      "https://i.imgur.com/IOUthM7.jpg",
+      "https://i.imgur.com/hnCrqPH.jpg",
+      "https://i.imgur.com/Vtetabv.jpg",
+      "https://i.imgur.com/X7f1kTj.jpg"
     ];
     
     // Remove duplicates with Set (keeps unique URLs)
