@@ -1,0 +1,50 @@
+/* Clean architectural glass: no grain overlays, no animated blur passes on touch. */
+.texture,.finale-grain{display:none!important;background:none!important}
+:root{
+ --glass-dark:linear-gradient(135deg,rgba(255,255,248,.17),rgba(224,226,213,.07) 49%,rgba(247,248,238,.12));
+ --glass-light:linear-gradient(135deg,rgba(255,255,252,.77),rgba(241,241,232,.36) 55%,rgba(255,255,252,.52));
+ --glass-edge-dark:rgba(240,241,231,.28);
+ --glass-edge-light:rgba(255,255,255,.89);
+ --glass-shadow-dark:0 16px 46px rgba(12,14,10,.16),inset 0 1px 0 rgba(255,255,255,.16);
+ --glass-shadow-light:0 14px 42px rgba(45,48,39,.09),inset 0 1px 0 rgba(255,255,255,.75);
+}
+.scene,.finale-stage{background:radial-gradient(ellipse at 78% 49%,#c8cac0,#e8e8df 65%,#efefe8)}
+/* A single wide frosted pane lets the head, smoke, and title breathe. */
+.hero-inner:before,.finale-stage:before{content:"";position:absolute;inset:clamp(12px,1.5vw,24px);border-radius:clamp(20px,2.4vw,34px);pointer-events:none;background:linear-gradient(115deg,#f9faf46b 0%,#f5f6ee2b 33%,#ffffff05 68%,#fffff73c 100%);border:1px solid #ffffffa3;box-shadow:inset 0 1px 2px #fffc,inset 0 -1px 0 #ffffff4d,0 14px 48px #2527221a;z-index:0}
+.hero-inner:before{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.finale-stage:before{z-index:0}
+.frame,.finale-frame{inset:clamp(12px,1.5vw,24px);border:1px solid #ffffff60;border-radius:clamp(20px,2.4vw,34px);box-shadow:inset 0 1px 0 #ffffff80}
+.scene.origin-on .frame{border-color:#ffffff30;box-shadow:none}
+.halo,.finale-ring{border-color:#ffffff82;background:radial-gradient(circle at 32% 22%,#ffffff40,#ffffff0b 55%,#ffffff06);box-shadow:0 12px 60px #4a4d401f,inset 0 1px 0 #fffa}
+.halo:after,.finale-ring:after{border-color:#ffffff46}
+.origin-copy:before{background:var(--glass-dark);border-color:var(--glass-edge-dark);box-shadow:var(--glass-shadow-dark)}
+/* Existing content geometry, with translucent surfaces rather than opaque cards. */
+.audience-stat,.feature-card,.brand-tile,.growth-milestone,.finale-direct,.finale-socials{background:var(--glass-dark);border:1px solid var(--glass-edge-dark);box-shadow:var(--glass-shadow-dark);border-radius:20px}
+.audience-stat{overflow:hidden}
+.audience-stat:last-child,.growth-brief,.rate-currencies,.rate-line{background:var(--glass-light);border:1px solid var(--glass-edge-light);box-shadow:var(--glass-shadow-light);border-radius:18px}
+.audience-stat:last-child{color:var(--ink);background:linear-gradient(135deg,#f9faf2e0,#d9dbcf90 62%,#eef0e4ba)}
+.audience-stat:last-child dt,.audience-stat:last-child dd span{color:#34372e}
+.feature-still,.beyond-still{border:1px solid #ffffff35;border-radius:10px}
+.feature-play{background:linear-gradient(145deg,#eceee08a,#292b248c);border:1px solid #ffffffe0;box-shadow:inset 0 1px 0 #ffffff96,0 6px 20px #0003}
+.feature-play:hover,.feature-still:hover .feature-play,.feature-still:focus-visible .feature-play{background:#f6f7ef;color:var(--ink)}
+.beyond-item{border-radius:18px;background:linear-gradient(135deg,#41443ce6,#20211edb);border:1px solid #ffffff6b;box-shadow:0 14px 32px #1416111c,inset 0 1px 0 #ffffff40}
+.growth-milestone{background:linear-gradient(135deg,#41433ee6,#272924d9);color:var(--paper)}
+.brand-wall{gap:9px;margin-top:10px}
+.brand-wall .brand-tile{border:1px solid var(--glass-edge-dark)}
+.brand-tile:hover,.brand-tile:focus-visible{background:var(--paper);color:var(--ink)}
+.rate-line.rate-combo{background:linear-gradient(135deg,#464941e8,#20211eea);color:var(--paper);border-color:#ffffff54;box-shadow:var(--glass-shadow-dark)}
+.rate-currencies{background:linear-gradient(135deg,#f9faf3ec,#e5e7dcdb)}
+.chapter-link,.featured-controls button,.origin-next,.replay{background:linear-gradient(145deg,#ffffff24,#ffffff08);border-color:#ffffff7d;box-shadow:inset 0 1px 0 #ffffff36}
+.chapter-link:hover,.featured-controls button:not(:disabled):hover,.origin-next:hover,.replay:hover{background:var(--paper);color:var(--ink)}
+.rates:before,.brands:before,.beyond:before{border-radius:22px;border-color:#ffffff42}
+@media(min-width:701px) and (pointer:fine){
+ .audience-stat,.feature-card,.growth-milestone,.growth-brief{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+}
+.phone-motion .hero-inner:before,.phone-motion .audience-stat,.phone-motion .feature-card,.phone-motion .growth-milestone,.phone-motion .growth-brief,.phone-motion .feature-play{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(max-width:700px){
+ .hero-inner:before,.finale-stage:before,.frame,.finale-frame{inset:9px;border-radius:21px}
+ .hero-inner:before{background:linear-gradient(145deg,#fffff75c,#f9faf20c 55%,#ffffff2e)}
+ .brand-wall{gap:6px}
+ .audience-stat,.feature-card,.brand-tile,.growth-milestone,.growth-brief,.rate-line{border-radius:15px}
+ .brand-wall .brand-tile{min-width:0}
+}

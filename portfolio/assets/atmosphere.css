@@ -1,0 +1,9 @@
+/* Typography and lightweight fracture sheets. */
+body{font-family:Jost,Arial,sans-serif}
+.tagline{font-family:Jost,Arial,sans-serif;font-weight:400;font-size:clamp(18px,1.7vw,25px);letter-spacing:.035em;line-height:1.3;color:#383a33;max-width:380px}
+.audience-head p,.featured-head p,.growth-step p,.growth-brief p,.growth-milestone p,.brand-intro{letter-spacing:.015em}
+.feature-still img{scale:1.045}
+@media(max-width:700px){.tagline{font-size:15px;max-width:235px;line-height:1.3;letter-spacing:.025em}}
+/* Preloaded, independently composited sheets prevent texture swaps from flashing blank. */
+.phone-motion .mobile-shards .shard-sheet{position:absolute;inset:0;background-size:400% 400%;background-repeat:no-repeat;opacity:0;pointer-events:none}
+.phone-motion .mobile-shards .shard-sheet:first-child{opacity:1}

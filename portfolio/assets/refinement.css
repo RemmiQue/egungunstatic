@@ -1,0 +1,103 @@
+/* The original cinematic composition, with restrained translucent finishes. */
+:root{--paper:#e5e2d8;--ink:#22221e}
+html{background:var(--paper)}
+.track{height:315vh;height:315svh}
+.motion-off .track{height:200svh}
+.shatter-layer{filter:grayscale(1)}
+.scene,.finale-stage{background:var(--paper)}
+.burn-fallback{background:radial-gradient(ellipse at 76% 58%,#a09e90 0%,#bfbdaf 23%,#d8d5ca 47%,#e5e2d8 76%)}
+.motion,.enter .circle,.finale-cta{background:linear-gradient(135deg,#ffffff80,#e5e2d836);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 #ffffff8c,0 5px 20px #24231e11;border:1px solid #ffffff80}
+.motion:hover,.enter:hover .circle,.finale-cta:hover{background:var(--ink);color:var(--paper)}
+.scene.origin-on .motion,.origin-next,.replay{background:linear-gradient(130deg,#d5d4c32b,#28292390);border:1px solid #ffffff44;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.origin-copy{position:relative}
+.origin-copy:before{content:"";position:absolute;inset:-18px -24px;border-radius:23px;z-index:-1;border:1px solid #e5e2d825;background:linear-gradient(135deg,#e2e0d315,#27282228);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}
+.impact-stage{background:radial-gradient(ellipse at 23% 26%,#44453d,#242520 60%,#1c1d19)}
+.impact-stage.is-paper{background:radial-gradient(ellipse at 76% 20%,#b2b0a2,#dfdcd2 60%,#e7e5dc)}
+.impact-center:before{content:"";position:absolute;inset:4% 5%;z-index:-1;border-radius:28px;background:linear-gradient(140deg,#ffffff14,#ffffff04 52%,#ffffff0c);border:1px solid #ffffff29;box-shadow:0 24px 66px #0002,inset 0 1px 0 #ffffff1c;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.impact-stage.is-paper .impact-center:before{background:linear-gradient(140deg,#fff8,#e5e2d822 52%,#fff5);border-color:#fff8;box-shadow:0 20px 60px #4b493423,inset 0 1px 0 #fff9}
+.impact-controls{background:#cfcfc20b;border:1px solid #ffffff27;padding:5px;border-radius:50px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.impact-controls button{background:#ffffff0c}
+.impact-stage.is-paper .impact-controls{background:#ffffff34;border-color:#ffffff9c}
+.impact-archive:not(.show){display:none}
+.archive-foot{padding:14px 18px;border:1px solid #ffffff28;border-radius:21px;background:linear-gradient(135deg,#45473d68,#16171370);box-shadow:0 15px 38px #0003,inset 0 1px 0 #ffffff1c;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.archive-controls button{background:#ffffff10}
+.beyond-item{border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#44453b,#22231e);border-color:#ffffff47;box-shadow:0 8px 25px #16171124}
+.beyond-still{border-radius:5px}
+.brand-tile{background:linear-gradient(145deg,#f1efe219,#f1efe205);box-shadow:inset 0 1px 0 #ffffff12;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.brand-tile:hover,.brand-tile:focus-visible{background:var(--paper)}
+.brand-dialog{border-radius:21px;background:#e5e2d8f2;backdrop-filter:blur(16px)}
+/* Retain the original two-column list layout and typography. */
+.rates{background:radial-gradient(ellipse at 90% 20%,#b2b0a1 0%,#dedbd0 51%,#e4e1d7 90%)}
+.rate-currencies{border:1px solid #fff9;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#fff9,#e5e2d886);box-shadow:inset 0 1px 0 #fff7,0 8px 28px #22221e0e;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.rate-switch button{border-color:#fff9;background:#f6f4e835;box-shadow:inset 0 1px 0 #fff9}
+.rate-switch button[aria-pressed=true]{box-shadow:0 3px 12px #24231e26;background:var(--ink)}
+.rate-lines{border-top:0;display:flex;flex-direction:column;gap:7px}
+.rate-line{border:1px solid #ffffff90;border-radius:14px;padding:13px 15px;background:linear-gradient(135deg,#fffffa80,#e7e4d95c 60%,#e7e4d938);box-shadow:0 5px 20px #24231e0b,inset 0 1px 0 #ffffff80;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .28s,border-color .28s}
+.rate-line:hover{background:#fff9;border-color:#fff}
+.rate-combo{background:linear-gradient(135deg,#41433ae8,#22231fe8);border-color:#ffffff45;box-shadow:inset 0 1px 0 #fff3,0 12px 30px #22221e20;margin-top:2px}
+.rate-combo:hover{background:#34352f}
+.finale-direct,.finale-socials{background:linear-gradient(135deg,#f5f3e51a,#dedcd009);border:1px solid #ffffff2c;border-radius:20px;padding:clamp(12px,2vw,24px);box-shadow:inset 0 1px 0 #ffffff12,0 9px 35px #0002;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.finale-direct a:last-child,.finale-socials a:last-child{border-bottom:0}
+@media(max-width:700px){.origin-copy:before{inset:-8px -12px;border-radius:16px}.impact-center:before{inset:9% 3%;border-radius:20px}.impact-controls{padding:3px}.archive-foot{padding:12px;left:4vw;right:4vw;bottom:3svh;gap:10px;flex-wrap:wrap}.archive-caption{max-width:100%}.rate-currencies{padding:8px}.rate-line{padding:12px 9px}.rate-switch{gap:3px}.rate-line-name{font-size:18px}.rate-price{font-size:clamp(31px,8.5vw,49px)}.finale-links{gap:13px}}
+@media(max-width:370px){.rate-line-name{font-size:16px}.rate-price{font-size:31px}.rate-code{font-size:10px}.rate-line{padding:10px 7px}}
+@media(prefers-reduced-motion:reduce){.track{height:200svh}.rate-line{transition:none}}
+
+/* Sticky scenes must not acquire an overflow scroll ancestor in iOS Safari. */
+body{overflow:visible!important}
+@supports (overflow:clip){html{overflow-x:clip}}
+@media (any-pointer:coarse) {
+ .scene{touch-action:pan-y}
+ .shatter-layer{will-change:opacity;transform:translateZ(0)}
+ .burn-fallback:before,.burn-fallback:after{filter:blur(18px)}
+}
+@keyframes tactile-reveal{from{opacity:.45;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.tactile-enter{animation:tactile-reveal .68s cubic-bezier(.2,.72,.15,1) both;animation-delay:var(--tactile-delay,0ms)}
+.motion-off .tactile-enter{animation:none!important}
+@media(prefers-reduced-motion:reduce){.tactile-enter{animation:none!important}}
+
+/* Phone-first motion: native scrolling, one pre-rendered image layer, no live blur. */
+.mobile-shards{display:none}
+.phone-motion{scroll-behavior:auto}
+.phone-motion .mobile-shards{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;background-size:400% 400%;background-repeat:no-repeat;opacity:0}
+.phone-motion .shatter-layer,.phone-motion #burn,.phone-motion .impact-dust,.phone-motion .finale-stage canvas{display:none!important}
+.phone-motion .portrait,.phone-motion .halo,.phone-motion .hero-inner,.phone-motion .burn-fallback,.phone-motion .burn-fallback:before,.phone-motion .burn-fallback:after,.phone-motion .impact-fog:after,.phone-motion .finale-smoke:before,.phone-motion .finale-smoke:after,.phone-motion .brand-smoke:after,.phone-motion .rate-haze:before{animation:none!important}
+.phone-motion .portrait,.phone-motion .origin img,.phone-motion .finale-image img,.phone-motion .impact-fog,.phone-motion .archive-haze,.phone-motion .brand-smoke,.phone-motion .brand-smoke:after,.phone-motion .rate-haze:before,.phone-motion .burn-fallback:before,.phone-motion .burn-fallback:after,.phone-motion .finale-smoke:before,.phone-motion .finale-smoke:after{filter:none!important}
+
+.phone-motion .motion,.phone-motion .enter .circle,.phone-motion .finale-cta,.phone-motion .origin-next,.phone-motion .replay,.phone-motion .origin-copy:before,.phone-motion .impact-center:before,.phone-motion .impact-controls,.phone-motion .archive-foot,.phone-motion .brand-tile,.phone-motion .brand-dialog,.phone-motion .rate-currencies,.phone-motion .rate-line,.phone-motion .finale-direct,.phone-motion .finale-socials{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.phone-motion .track{height:230svh}
+.phone-motion .impact-track{height:400svh}
+.phone-motion .archive-track{height:430svh}
+.phone-motion .finale-track{height:150svh}
+.phone-motion .film-frame img{transition:opacity .25s;filter:grayscale(1)}
+.phone-motion .rate-line.is-revealed .rate-number{animation:tactile-reveal .45s ease both}
+.phone-motion .tactile-enter{animation-duration:.42s}
+.phone-motion .motion-off .track{height:200svh}
+@media(max-width:700px){.phone-motion .impact-value{font-size:min(36vw,31svh)}.phone-motion .impact-value.is-long{font-size:min(29vw,28svh)}.phone-motion .rate-line{min-width:0}.phone-motion .rate-switch button{min-height:42px}.phone-motion .rate-currencies{background:#e5e2d8f7}.phone-motion .archive-foot{padding:10px 12px}}
+@keyframes phone-smoke{from{transform:translate3d(-3%,2%,0);opacity:.20}to{transform:translate3d(4%,-3%,0);opacity:.32}}
+.phone-motion .scene.mobile-active .burn-fallback:after{animation:phone-smoke 9s ease-in-out infinite alternate!important;will-change:transform,opacity}
+.phone-motion .motion-off .scene .burn-fallback:after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.phone-motion .scene.mobile-active .burn-fallback:after{animation:none!important}}
+
+/* The first approved retro palette: cool aged ivory, graphite and smoke. */
+:root{--paper:#e7e5dc;--ink:#20211e;--orange:#33352f;--muted:#8a8b82}
+.burn-fallback{background:radial-gradient(ellipse at 76% 58%,#aaa9a0 0%,#c5c4b9 23%,#deddd3 45%,#e7e5dc 73%)}
+.impact-stage{background:radial-gradient(ellipse at 23% 26%,#454743,#262723 60%,#20211e)}
+.impact-stage.is-paper{background:radial-gradient(ellipse at 76% 20%,#bfbbb0,#deddd3 60%,#e7e5dc)}
+.rates{background:radial-gradient(ellipse at 90% 20%,#bfbbb1 0%,#deddd3 51%,#e7e5dc 90%)}
+
+.phone-motion .impact-stage>.texture{opacity:.26;mix-blend-mode:normal}
+.phone-motion .portrait-wrap{will-change:transform}
+@media(max-width:700px){.burn-fallback{background:radial-gradient(ellipse at 58% 69%,#adaca3 0%,#c9c8bf 24%,#dddbd1 46%,#e7e5dc 72%)}}
+
+/* Scroll-linked expressive motion: transform-only layers on phones. */
+.scene h1 span{translate:var(--hero-swipe,0px) 0}
+.scene h1 .outline{translate:calc(var(--hero-swipe,0px) * -.65) 0}
+.phone-motion .scene.mobile-active .burn-fallback:after{translate:var(--smoke-x,0px) var(--smoke-y,0px)}
+.phone-motion .impact-center:before{transform:scale(var(--impact-zoom,1));transform-origin:center}
+.impact-caption{will-change:transform,opacity}
+.phone-motion .film-play{backdrop-filter:none;-webkit-backdrop-filter:none}
+.film-cell{transform-origin:center;will-change:transform}
+.motion-off .scene h1 span,.motion-off .scene h1 .outline{translate:none}
+@media(prefers-reduced-motion:reduce){.scene h1 span,.scene h1 .outline{translate:none}}
+/* Avoid a low-contrast flash when alternating light and dark statistic scenes. */
+.impact-stage{transition:none}

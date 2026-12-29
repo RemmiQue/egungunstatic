@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e8df">
+<meta name="description" content="Egungun of Lagos: lifestyle interviews, audience insights, brand partnerships, rates and bookings.">
+<title>Egungun of Lagos — The Massive Experience</title>
+<link rel="preload" href="assets/portrait.webp" as="image">
+<link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Display;src:url('assets/display.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Mono;src:url('assets/mono.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Jost;src:url('assets/jost-regular.ttf') format('truetype');font-display:swap;font-weight:400}
+@font-face{font-family:Jost;src:url('assets/jost-bold.ttf') format('truetype');font-display:swap;font-weight:700}
+*{box-sizing:border-box}
+:root{--ink:#20211e;--paper:#e7e5dc;--orange:#33352f;--muted:#8a8b82;--g:clamp(19px,3.8vw,70px)}
+html{background:var(--paper);scroll-behavior:smooth;overscroll-behavior-y:none}
+body{margin:0;font-family:Jost,Arial,sans-serif;color:var(--ink);overflow:visible}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--orange);outline-offset:5px}
+.mono{font-family:Mono,monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.track{height:260vh;height:260svh;position:relative}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--paper)}
+.shatter-layer{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;display:block;opacity:0;will-change:opacity}
+.frame{position:absolute;inset:clamp(10px,1.25vw,23px);border:1px solid rgba(35,37,31,.26);z-index:11;pointer-events:none}
+.burn-fallback{position:absolute;inset:0;background:radial-gradient(ellipse at 76% 58%,#aaa9a0 0%,#c5c4b9 23%,#deddd3 45%,#e7e5dc 73%);animation:flicker 5s infinite alternate;z-index:-3;pointer-events:none}
+.burn-fallback:before,.burn-fallback:after{content:"";position:absolute;inset:-15%;pointer-events:none;opacity:.44;filter:blur(23px);background:radial-gradient(ellipse at 73% 66%,#696b6150 0%,transparent 27%),radial-gradient(ellipse at 82% 33%,#66685e35 0%,transparent 26%),radial-gradient(ellipse at 46% 82%,#7e817340 0%,transparent 22%);transform:translate(var(--smoke-x,0px),var(--smoke-y,0px));animation:drift 8s ease-in-out infinite alternate}
+.burn-fallback:after{opacity:.26;filter:blur(36px);animation:drift 11s ease-in-out infinite alternate-reverse}
+@keyframes drift{0%{transform:translate(calc(var(--smoke-x,0px) - 7%),calc(var(--smoke-y,0px) + 3%)) rotate(-7deg)}100%{transform:translate(calc(var(--smoke-x,0px) + 6%),calc(var(--smoke-y,0px) - 6%)) rotate(5deg)}}
+@keyframes flicker{0%{opacity:.6;transform:scale(1)}40%{opacity:1;transform:scale(1.08)}100%{opacity:.76;transform:scale(1.02)}}
+#burn{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:-2;pointer-events:none;mix-blend-mode:multiply;opacity:.83}
+.hero{position:absolute;inset:0;will-change:transform,opacity}
+.hero-inner{position:absolute;inset:0;animation:enter-hero 1.3s cubic-bezier(.16,1,.3,1) both}
+@keyframes enter-hero{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:none}}
+.title-block{position:absolute;left:var(--g);top:48%;transform:translateY(-50%);z-index:3;width:49%}
+.kicker{margin:0 0 13px;display:flex;align-items:center;gap:13px;color:var(--orange)}
+.kicker:before{content:"";height:6px;width:6px;background:currentColor;border-radius:50%;box-shadow:0 0 15px currentColor}
+h1{font-family:Display,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:.79;font-size:clamp(82px,12.7vw,230px);letter-spacing:-.025em;margin:0;text-transform:uppercase}
+h1 span{display:block;color:var(--ink)}
+h1 .outline{color:transparent;-webkit-text-stroke:1.4px var(--ink);font-size:.89em;margin-top:.045em;letter-spacing:-.012em}
+.tagline{margin:clamp(18px,2vw,30px) 0 0;font-size:clamp(15px,1.35vw,22px);line-height:1.4;color:#52544c;max-width:330px}
+.portrait-wrap{position:absolute;right:1.5%;top:47%;width:58%;height:83%;transform:translateY(-50%);z-index:2;will-change:transform,filter;pointer-events:none}
+.halo{position:absolute;top:50%;left:53%;width:min(42vw,71vh);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #5759524f;border-radius:50%;box-shadow:0 0 80px #52574a1b,inset 0 0 45px #fff6;opacity:.38;animation:breath 5s ease-in-out infinite;pointer-events:none}
+.halo:after{content:"";position:absolute;inset:12px;border:1px dashed #53554d36;border-radius:50%}
+@keyframes breath{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.95)}50%{opacity:.75;transform:translate(-50%,-50%) scale(1.07)}}
+.portrait{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 34px #27292335);animation:float 6s ease-in-out infinite;will-change:transform;user-select:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.topbar{position:absolute;z-index:12;top:clamp(23px,3.2vw,47px);left:var(--g);right:var(--g);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.signature{color:var(--ink);font:400 29px/.9 Display,Impact,sans-serif;letter-spacing:.02em}
+.signature span{color:var(--orange)}
+.motion{background:#e7e5dc50;border:1px solid #34362f55;color:var(--ink);border-radius:50px;padding:8px 12px;font-family:Mono,monospace;font-size:11px;display:flex;align-items:center;gap:7px;letter-spacing:.03em}
+.motion .indicator{width:6px;height:6px;border-radius:50%;background:#43483e;box-shadow:0 0 7px #43483e66}
+.motion[aria-pressed=false] .indicator{background:var(--muted);box-shadow:none}
+.bottom{position:absolute;z-index:12;left:var(--g);right:var(--g);bottom:clamp(25px,3.3vw,48px);display:flex;align-items:end;justify-content:space-between;gap:20px}
+.enter{background:none;border:0;padding:0;color:var(--ink);display:flex;gap:13px;align-items:center;font-family:Mono,monospace;text-transform:uppercase;font-size:12px;letter-spacing:.07em}
+.enter .circle{width:47px;height:47px;border:1px solid #34362f55;border-radius:50%;display:grid;place-items:center;font-family:Jost,sans-serif;font-size:23px;transition:background .2s,color .2s;animation:tap 2s ease-in-out infinite}
+.enter:hover .circle{background:var(--ink);color:var(--paper)}
+@keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.role{color:#53544c;text-align:right;line-height:1.5}
+.progress{position:absolute;z-index:15;bottom:0;left:0;height:2px;background:var(--ink);width:0;box-shadow:none;will-change:width}
+.origin{position:absolute;inset:0;background:var(--ink);color:var(--paper);z-index:8;transform:translateY(105%);will-change:transform;display:flex;align-items:center;justify-content:space-between;padding:var(--g);gap:20px;overflow:hidden}
+.origin-copy{width:57%;padding-left:2vw;z-index:1;will-change:transform}
+.origin .mono{color:#a5a59a}
+.origin h2{font:400 clamp(90px,13vw,230px)/.78 Display,Impact,sans-serif;letter-spacing:-.02em;margin:20px 0}
+.origin h2 em{display:block;color:#a8aa9f;font-style:normal}
+.origin p{font-size:clamp(16px,1.7vw,22px);line-height:1.5;max-width:380px}
+.origin img{height:86%;width:48%;position:absolute;right:1%;bottom:-5%;object-fit:contain;filter:grayscale(1) contrast(1.04);opacity:.85;will-change:transform}
+.origin:after{content:"";position:absolute;inset:19px;border:1px solid #e7e5dc44;pointer-events:none}
+.replay{position:absolute;z-index:4;bottom:clamp(25px,3.3vw,48px);right:var(--g);background:var(--ink);border:1px solid #e7e5dc70;color:var(--paper);padding:12px 17px;font-family:Mono,monospace;font-size:12px;border-radius:50px}
+.replay:hover{background:var(--paper);color:var(--ink)}
+.scene.origin-on .topbar{color:var(--paper)}
+.scene.origin-on .signature{color:var(--paper)} .scene.origin-on .signature span{color:#a5a59a}
+.scene.origin-on .motion{color:var(--paper);border-color:#e7e5dc66;background:#20211e66} .scene.origin-on .motion .indicator{background:#e7e5dc;box-shadow:0 0 7px #e7e5dc55}
+.scene.origin-on .bottom{visibility:hidden}
+.scene.origin-on .frame{border-color:#e7e5dc35} .scene.origin-on .progress{background:#e7e5dc}
+.motion-off .portrait,.motion-off .halo,.motion-off .burn-fallback,.motion-off .hero-inner,.motion-off .circle{animation:none!important}
+.motion-off #burn{display:none}.motion-off .burn-fallback:before,.motion-off .burn-fallback:after{animation:none!important}
+@media(max-width:700px){
+  :root{--g:25px}
+  .frame{inset:10px}
+  .topbar{top:25px}
+  .signature{font-size:25px}
+  .motion{padding:7px 10px}
+  .title-block{top:13.5%;transform:none;left:var(--g);width:calc(100% - 50px)}
+  .kicker{font-size:10px;margin-bottom:8px}
+  h1{font-size:clamp(69px,18.8vw,130px);line-height:.75}
+  h1 .outline{font-size:.8em;display:inline-block;margin-top:3px;-webkit-text-stroke:1px var(--ink)}
+  .tagline{font-size:12px;max-width:180px;margin-top:9px}
+  .portrait-wrap{width:103%;height:59%;right:-6%;top:63%;transform:translateY(-50%);z-index:2}
+  .halo{width:78vw;top:51%}
+  .burn-fallback{background:radial-gradient(ellipse at 58% 69%,#adaca3 0%,#c9c8bf 24%,#dddbd1 46%,#e7e5dc 72%)}
+  .bottom{bottom:26px;gap:8px}
+  .enter{font-size:10px;gap:8px}
+  .enter .circle{height:37px;width:37px;font-size:19px}
+  .role{font-size:9px;max-width:115px}
+  .origin{display:block;padding:16vh var(--g) 25px}
+  .origin-copy{padding-left:0;width:100%;position:relative}
+  .origin h2{font-size:clamp(70px,20vw,140px);margin:17px 0;line-height:.78}
+  .origin p{max-width:240px;font-size:15px}
+  .origin img{height:49%;width:78%;right:-11%;bottom:1%;opacity:.53}
+  .origin:after{inset:10px}
+  .replay{bottom:27px;right:25px;font-size:10px}
+}
+@media(max-height:580px) and (max-width:700px){.title-block{top:15%}h1{font-size:15.8vw}.portrait-wrap{height:59%;top:65%}.tagline{display:none}}
+ .origin{background:radial-gradient(ellipse at 74% 48%,#484946,#20211e 46%,#171816);padding:0 6vw}
+.origin:after{display:none}
+.origin-copy{padding:0;width:56%}
+.origin h2{font-size:min(9.1vw,15svh);line-height:.92;margin:2.6svh 0;white-space:nowrap}
+.origin p{font-size:clamp(16px,1.45vw,21px);line-height:1.38;max-width:38ch;margin:0 0 .8em}
+.origin img{width:44%;height:81%;right:3%;bottom:10%;opacity:1;filter:none}
+.replay{left:6vw;right:auto}
+@media(max-aspect-ratio: 1/1){
+.origin{display:block;padding:12svh 7vw 0;background:radial-gradient(ellipse at 63% 74%,#464742,#1c1d1a 48%)}
+.origin-copy{width:100%}
+.origin h2{font-size:min(15vw,8.3svh);margin:1.6svh 0}
+.origin p{font-size:clamp(14px,1.9svh,19px);max-width:42ch;margin-bottom:.55em}
+.origin img{width:78%;height:45%;bottom:2.8%;right:2%}
+.replay{left:7vw;bottom:4svh}
+}
+@media(min-aspect-ratio: 1001/1000) and (max-height:590px){
+.origin{display:flex;padding:0 6vw}.origin-copy{width:56%}.origin h2{font-size:min(8vw,12svh);margin:1.4svh 0}.origin p{font-size:14px;line-height:1.25;margin-bottom:.5em}.replay{bottom:5svh;padding:6px 10px}.topbar{top:5svh}
+}
+/* Chapter 02: a new, self-contained extension of the opening. */
+.origin-next{position:absolute;z-index:4;right:6vw;bottom:clamp(25px,3.3vw,48px);text-decoration:none;color:var(--paper);border:1px solid #e7e5dc70;background:#20211ed9;padding:12px 17px;border-radius:50px;font:12px Mono,monospace}
+.origin-next:hover{background:var(--paper);color:var(--ink)}
+/* The Impact — five cinematic, scroll-driven typographic scenes. */
+.impact-track{position:relative;height:590vh;height:590svh;background:var(--ink)}
+.impact-stage{position:sticky;top:0;width:100%;height:100vh;height:100svh;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--paper);transition:background-color .30s ease,color .30s ease;--impact-ink:#e7e5dc;--impact-bg:#20211e;--fog:#e7e5dc}
+.impact-stage.is-paper{background:var(--paper);color:var(--ink);--impact-ink:#20211e;--impact-bg:#e7e5dc;--fog:#20211e}
+.impact-stage:before{content:"";position:absolute;inset:clamp(10px,1.25vw,23px);border:1px solid currentColor;opacity:.21;pointer-events:none;z-index:7}
+.impact-stage>.texture{z-index:6;opacity:.22;mix-blend-mode:soft-light;pointer-events:none}
+.impact-fog{position:absolute;inset:-25%;z-index:0;pointer-events:none;opacity:.24;filter:blur(25px);transform:translate(var(--impact-x,0px),var(--impact-y,0px));will-change:transform;background:radial-gradient(ellipse at 68% 28%,var(--fog),transparent 29%),radial-gradient(ellipse at 26% 70%,var(--fog),transparent 24%);mask-image:radial-gradient(ellipse,#000,transparent 80%)}
+.impact-fog:after{content:"";position:absolute;inset:0;opacity:.40;background:radial-gradient(ellipse at 28% 46%,var(--fog),transparent 16%),radial-gradient(ellipse at 70% 55%,var(--fog),transparent 24%);animation:impact-drift 12s ease-in-out infinite alternate}
+@keyframes impact-drift{from{transform:translate(-4%,8%) rotate(-7deg)}to{transform:translate(9%,-6%) rotate(9deg)}}
+.impact-head{position:absolute;inset:clamp(26px,4.5vh,46px) 6.3vw auto;display:flex;justify-content:space-between;align-items:center;z-index:8;font:12px Mono,monospace;text-transform:uppercase;letter-spacing:.1em}
+.impact-head h2{font:400 clamp(23px,3.2vw,40px)/1 Display,Impact,sans-serif;letter-spacing:.025em;margin:0}
+.impact-head a{font:11px Mono,monospace;text-transform:none;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.impact-center{position:absolute;inset:14% 3.5% 17%;display:grid;place-items:center;z-index:3;pointer-events:none}
+.impact-value{font:400 min(41vw,52svh)/.82 Display,Impact,sans-serif;letter-spacing:-.04em;margin:0;white-space:nowrap;color:inherit;font-variant-numeric:tabular-nums;transform:translate3d(var(--number-x,0px),var(--number-y,0px),0);will-change:transform,opacity;user-select:none}
+.impact-value.is-long{font-size:min(33vw,45svh)}
+.impact-dust{position:absolute;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
+.impact-foot{position:absolute;z-index:8;bottom:clamp(29px,5.2svh,60px);left:6.3vw;right:6.3vw;display:flex;align-items:end;justify-content:space-between;gap:16px}
+.impact-platform{font:400 clamp(57px,8vw,118px)/.85 Display,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.015em;margin:0}
+.impact-unit{display:block;font:400 clamp(14px,1.7vw,22px)/1.3 Jost,Arial,sans-serif;margin:.45em 0 0;opacity:.8}
+.impact-controls{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.impact-controls button{border:1px solid currentColor;border-radius:40px;color:inherit;background:transparent;padding:11px 15px;min-height:42px;font:12px Mono,monospace}
+.impact-controls button:disabled{opacity:.25;cursor:default}
+.impact-controls button:not(:disabled):hover{color:var(--impact-bg);background:var(--impact-ink)}
+.motion-off .impact-fog:after{animation:none}
+@media(max-width:700px){
+ .impact-head{top:27px;left:7vw;right:7vw}
+ .impact-head h2{font-size:26px}
+ .impact-head a{font-size:11px}
+ .impact-center{inset:14% 2% 17%}
+ .impact-value{font-size:min(44vw,40svh)}
+ .impact-value.is-long{font-size:min(34vw,35svh)}
+ .impact-foot{left:7vw;right:7vw;bottom:4.4svh;flex-wrap:wrap;align-items:end}
+ .impact-platform{font-size:clamp(47px,12vw,74px)}
+ .impact-unit{font-size:16px}
+ .impact-controls{gap:7px}
+ .impact-controls button{padding:9px 11px;min-height:38px;font-size:11px}
+}
+@media(max-height:470px) and (min-width:701px){.impact-platform{font-size:52px}.impact-foot{bottom:22px}.impact-head{top:22px}}
+@media(prefers-reduced-motion:reduce){.impact-fog:after{animation:none}.impact-stage{transition:none}}
+</style>
+<link rel="stylesheet" href="assets/portfolio.css">
+<link rel="stylesheet" href="assets/brands.css">
+<link rel="stylesheet" href="assets/ratecard.css">
+<link rel="stylesheet" href="assets/finale.css">
+<link rel="stylesheet" href="assets/refinement.css">
+<link rel="stylesheet" href="assets/partnership.css">
+<link rel="stylesheet" href="assets/friendly.css">
+<link rel="stylesheet" href="assets/atmosphere.css">
+<link rel="stylesheet" href="assets/glass-finish.css">
+<link rel="stylesheet" href="assets/chapter-transition.css">
+<link rel="stylesheet" href="assets/global-audience.css">
+<link rel="stylesheet" href="assets/paper-motion.css">
+<link rel="stylesheet" href="assets/puzzle-scroll.css">
+<link rel="stylesheet" href="assets/portrait-fold.css">
+<script src="assets/portrait-fold.js"></script>
+<style>
+body a.media-kit-download[download],html.phone-motion body a.media-kit-download[download]{
+ display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;padding:14px 24px;border:1px solid #151713;border-radius:30px;background:#20231e;color:#fffef5;text-decoration:none;font:700 17px/1.25 Jost,Arial,sans-serif!important;box-shadow:0 5px 14px #171a1526,inset 0 1px #fff3;transition:background .22s,transform .22s,box-shadow .22s}
+body a.media-kit-download svg{flex:none;overflow:visible;color:#f5d59b}
+body a.media-kit-download .kit-arrow{animation:kit-drop 2.35s ease-in-out infinite}
+@keyframes kit-drop{0%,58%,100%{transform:translateY(0)}70%{transform:translateY(-3px)}82%{transform:translateY(2px)}}
+body .section-menu-panel a.media-kit-download[download],html.phone-motion body .section-menu-panel a.media-kit-download[download]{min-height:47px;padding:10px 12px;border-radius:13px;font-size:15px!important}
+body a.media-kit-download[download]:focus-visible{outline:3px solid #9c5419;outline-offset:4px}
+@media(hover:hover){body a.media-kit-download[download]:hover{background:#394232;transform:translateY(-2px);box-shadow:0 9px 22px #171a1538}}
+@media(max-width:700px){.rate-foot a.media-kit-download,.finale-footer a.media-kit-download{width:100%}.finale-footer{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){body a.media-kit-download .kit-arrow{animation:none}body a.media-kit-download[download]{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<main id="opening" class="track" aria-label="Interactive opening">
+<section class="scene" aria-label="Egungun of Lagos">
+<div class="cursor-light" aria-hidden="true"></div>
+<div class="hero">
+<div class="hero-inner">
+<div class="title-block">
+<h1><span>Egungun</span><span class="outline">of Lagos</span></h1>
+<p class="tagline"><span>Lifestyle influencer.</span><span>Interviewer. Media personality.</span></p>
+</div>
+<div class="portrait-wrap"><div class="halo"></div><img class="portrait" src="assets/portrait.webp" alt="Egungun of Lagos wearing a black velvet suit" draggable="false"></div>
+</div>
+</div>
+<section class="origin" aria-hidden="true" inert>
+<div class="origin-copy"><div class="mono">The Origin</div><h2>From the mask<em>to the world.</em></h2><p>My name is Kuye Adegoke. In 2018, I started making videos dressed as a Yoruba masquerade. The mask came off. The name stayed.</p><p>On the streets of Lagos, I found my own way of interviewing people about style, success and the stories behind both.</p></div>
+<img src="assets/origin.webp" decoding="async" alt="Artistic recreation of the Egungun masquerade in motion">
+<button class="replay" type="button">Replay opening</button><a class="origin-next" href="#impact">The Impact</a>
+</section>
+<canvas class="shatter-layer" aria-hidden="true"></canvas><div class="frame"></div>
+</section>
+</main>
+<section class="audience" id="impact" aria-labelledby="impact-title">
+
+ <div class="audience-inner">
+  <header class="audience-head"><h2 id="impact-title">The <em>Impact.</em></h2><div><p>My audience across platforms.</p><a href="https://egungunofafrica.com/insights" target="_blank" rel="noopener noreferrer">Source: Insights</a></div></header>
+  <dl class="audience-grid">
+<div class="audience-stat"><dt>Instagram</dt><dd><strong class="stat-value">2.2M</strong><span>Followers</span></dd></div>
+<div class="audience-stat"><dt>TikTok</dt><dd><strong class="stat-value">2.4M</strong><span>Active fans</span></dd></div>
+<div class="audience-stat"><dt>Facebook</dt><dd><strong class="stat-value">2.1M</strong><span>Followers</span></dd></div>
+<div class="audience-stat"><dt>YouTube</dt><dd><strong class="stat-value">120K+</strong><span>Subscribers</span></dd></div>
+<div class="audience-stat"><dt>Snapchat</dt><dd><strong class="stat-value">5.5M</strong><span>Weekly story reach</span></dd></div>
+  </dl>
+  <footer class="audience-foot"><a class="chapter-link" href="#global">Explore my global reach</a></footer>
+ </div>
+</section>
+<section class="global-audience" id="global" aria-labelledby="global-title">
+ <div class="global-wrap">
+  <header class="global-head"><div><h2 id="global-title">Audience insights.</h2><p>My reach across platforms and markets.</p></div><a class="global-source" href="https://egungunofafrica.com/insights" target="_blank" rel="noopener noreferrer">Source: official insights</a></header>
+  <div class="global-report">
+   <div class="global-overview">
+    <div class="global-kpi"><span>Global views</span><strong>50B<span>+</span></strong><a href="https://egungunofafrica.com/about" target="_blank" rel="noopener noreferrer">Reported cross-platform total</a></div>
+    <div class="global-kpi"><span>Snapchat weekly reach</span><strong>5.5M</strong><small>Story reach · weekly</small></div>
+
+   </div>
+   <div class="global-detail">
+    <figure class="global-chart" aria-labelledby="global-chart-title">
+     <figcaption><h3 id="global-chart-title">Audience by platform</h3><p>Reported followers, fans and subscribers</p></figcaption>
+     <div class="global-plot">
+      <div class="global-axis" aria-hidden="true"><span>3M</span><span>2M</span><span>1M</span><span>0</span></div>
+      <div class="global-columns">
+       <div class="global-column" style="--value:73.333%"><div class="global-bar"><span>2.2M</span></div><div class="global-x">Instagram<small>Followers</small></div></div>
+       <div class="global-column" style="--value:80%"><div class="global-bar"><span>2.4M</span></div><div class="global-x">TikTok<small>Active fans</small></div></div>
+       <div class="global-column" style="--value:70%"><div class="global-bar"><span>2.1M</span></div><div class="global-x">Facebook<small>Followers</small></div></div>
+       <div class="global-column" style="--value:4%"><div class="global-bar"><span>120K+</span></div><div class="global-x">YouTube<small>Subscribers</small></div></div>
+      </div>
+     </div>
+    </figure>
+    <div class="global-markets">
+     <h3>Campaign markets</h3><p>Regions available for brand collaborations.</p>
+     <dl><div><dt>Africa</dt><dd>Nigeria, Ghana, South Africa, Kenya</dd></div><div><dt>Middle East</dt><dd>UAE, Qatar</dd></div><div><dt>Europe</dt><dd>United Kingdom, France, Germany</dd></div><div><dt>North America</dt><dd>USA, Canada</dd></div></dl>
+
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+<section class="featured" id="portfolio" aria-labelledby="archive-title">
+
+ <header class="featured-head"><h2 id="archive-title">The <em>Portfolio.</em></h2><div><p>A selection of my conversations.</p></div></header>
+ <div class="featured-rail" id="featured-rail" role="region" aria-label="Selected interviews" tabindex="0">
+<article class="feature-card">
+   <a class="feature-still" href="https://www.youtube.com/watch?v=yRKIPWfF9QE" target="_blank" rel="noopener noreferrer" aria-label="Watch Burna Boy — Celebrity lifestyle interview on YouTube"><span class="feature-fallback" aria-hidden="true">Burna Boy</span><img alt="" data-thumb="yRKIPWfF9QE" decoding="async" draggable="false" referrerpolicy="no-referrer"><span class="feature-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l13 8-13 8z"/></svg></span></a>
+   <div class="feature-caption"><h3>Burna Boy</h3><p>Celebrity lifestyle interview</p><a href="https://www.youtube.com/watch?v=yRKIPWfF9QE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>
+  </article>
+<article class="feature-card">
+   <a class="feature-still" href="https://www.youtube.com/watch?v=36difZ6Ce5w" target="_blank" rel="noopener noreferrer" aria-label="Watch Davido — The flowers interview on YouTube"><span class="feature-fallback" aria-hidden="true">Davido</span><img alt="" data-thumb="36difZ6Ce5w" decoding="async" draggable="false" referrerpolicy="no-referrer"><span class="feature-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l13 8-13 8z"/></svg></span></a>
+   <div class="feature-caption"><h3>Davido</h3><p>The flowers interview</p><a href="https://www.youtube.com/watch?v=36difZ6Ce5w" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>
+  </article>
+<article class="feature-card">
+   <a class="feature-still" href="https://www.youtube.com/shorts/tVfruxnRxoY" target="_blank" rel="noopener noreferrer" aria-label="Watch IShowSpeed — The Lagos encounter on YouTube"><span class="feature-fallback" aria-hidden="true">IShowSpeed</span><img alt="" data-thumb="tVfruxnRxoY" decoding="async" draggable="false" referrerpolicy="no-referrer"><span class="feature-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l13 8-13 8z"/></svg></span></a>
+   <div class="feature-caption"><h3>IShowSpeed</h3><p>The Lagos encounter</p><a href="https://www.youtube.com/shorts/tVfruxnRxoY" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>
+  </article>
+<article class="feature-card">
+   <a class="feature-still" href="https://www.youtube.com/shorts/ik9cIG1aHmA" target="_blank" rel="noopener noreferrer" aria-label="Watch Nicholas Rudaz — Franck Muller · Global CEO on YouTube"><span class="feature-fallback" aria-hidden="true">Nicholas Rudaz</span><img alt="" data-thumb="ik9cIG1aHmA" decoding="async" draggable="false" referrerpolicy="no-referrer"><span class="feature-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l13 8-13 8z"/></svg></span></a>
+   <div class="feature-caption"><h3>Nicholas Rudaz</h3><p>Franck Muller · Global CEO</p><a href="https://www.youtube.com/shorts/ik9cIG1aHmA" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>
+  </article>
+<article class="feature-card">
+   <a class="feature-still" href="https://www.youtube.com/shorts/x9hIey7YUrg" target="_blank" rel="noopener noreferrer" aria-label="Watch Davido — Inside the mansion project on YouTube"><span class="feature-fallback" aria-hidden="true">Davido</span><img alt="" data-thumb="x9hIey7YUrg" decoding="async" draggable="false" referrerpolicy="no-referrer"><span class="feature-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l13 8-13 8z"/></svg></span></a>
+   <div class="feature-caption"><h3>Davido</h3><p>Inside the mansion project</p><a href="https://www.youtube.com/shorts/x9hIey7YUrg" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>
+  </article>
+<article class="feature-card">
+   <a class="feature-still" href="https://www.youtube.com/shorts/0I9GxPuZWzY" target="_blank" rel="noopener noreferrer" aria-label="Watch Ricco Ross — From Hollywood to Lagos on YouTube"><span class="feature-fallback" aria-hidden="true">Ricco Ross</span><img alt="" data-thumb="0I9GxPuZWzY" decoding="async" draggable="false" referrerpolicy="no-referrer"><span class="feature-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l13 8-13 8z"/></svg></span></a>
+   <div class="feature-caption"><h3>Ricco Ross</h3><p>From Hollywood to Lagos</p><a href="https://www.youtube.com/shorts/0I9GxPuZWzY" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>
+  </article>
+ </div>
+ <footer class="featured-foot"><nav class="featured-controls" aria-label="Browse interviews"><button type="button" class="featured-prev" aria-controls="featured-rail" disabled>Previous</button><button type="button" class="featured-next" aria-controls="featured-rail">Next</button></nav><a class="chapter-link" href="#beyond">More interviews</a></footer>
+</section>
+<section class="beyond" id="beyond" aria-labelledby="beyond-title">
+
+ <header class="beyond-head"><h2 id="beyond-title">Beyond the archive.</h2></header>
+ <div class="beyond-rail" role="region" aria-label="More videos from Egungun's official channel" tabindex="0"></div>
+ <footer class="beyond-foot">
+  <nav class="beyond-controls" aria-label="More videos"><button type="button" class="beyond-prev" disabled>Previous</button><button type="button" class="beyond-next">Next</button></nav>
+  <div class="beyond-links"><a href="https://www.youtube.com/@egungunoflagos" target="_blank" rel="noopener noreferrer">Explore full YouTube channel</a><a href="#portfolio">Back to featured interviews</a></div>
+ </footer>
+</section>
+<section class="brands" id="brands" aria-labelledby="brand-title">
+ <header class="brand-head"><h2 id="brand-title">Brand <span>Influence.</span></h2><p class="brand-intro">Some of the brands I’ve worked with. Explore the campaigns.</p></header>
+ <section class="campaign-highlights" id="campaigns" aria-labelledby="campaign-highlights-title">
+  <header class="campaign-highlights-head"><h3 id="campaign-highlights-title">Campaign highlights.</h3><p>Different brands. Different ways to tell their stories.</p></header>
+  <div class="campaign-highlights-grid">
+   <article class="campaign-highlight">
+    <div class="campaign-highlight-top"><span>Fintech · App promotion</span></div>
+    <h4>Monica Nigeria</h4>
+    <p>I brought Monica into a conversation with Brain Jotter and introduced the brand to my audience in a natural, entertaining way.</p>
+    <dl><div><dt>Format</dt><dd>Creator-led video</dd></div><div><dt>Call to action</dt><dd>App download</dd></div></dl>
+    <a href="https://www.facebook.com/egunguncomic/videos/haaaaa-so-brain-jotter-knows-about-monicanigeria-wowmonicanigeria-don-dey-cast-o/705951932227463/" target="_blank" rel="noopener noreferrer">View promotional video</a>
+   </article>
+   <article class="campaign-highlight">
+    <div class="campaign-highlight-top"><span>Automotive · Endorsement</span></div>
+    <h4>Mayfair Automobile</h4>
+    <p>I partnered with Mayfair Automobile to introduce the brand to people who follow my interviews for the cars and the stories behind them.</p>
+    <dl><div><dt>Format</dt><dd>Endorsement announcement</dd></div><div><dt>Brand exposure</dt><dd>Social media and press</dd></div></dl>
+    <a href="https://www.gistreel.com/egungun-of-lagos-secures-endorsement-deal-with-automobile-company/" target="_blank" rel="noopener noreferrer">Read press coverage</a>
+   </article>
+   <article class="campaign-highlight">
+    <div class="campaign-highlight-top"><span>Fintech · Launch appearance</span></div>
+    <h4>Platnova Business</h4>
+    <p>I attended the Platnova Business app launch, bringing my personality to an event introducing the brand’s product.</p>
+    <dl><div><dt>Format</dt><dd>Live launch appearance</dd></div><div><dt>Brand exposure</dt><dd>Event media coverage</dd></div></dl>
+    <a href="https://www.youtube.com/watch?v=2xIT9q7G2GQ" target="_blank" rel="noopener noreferrer">Watch launch coverage</a>
+   </article>
+   <article class="campaign-highlight">
+    <div class="campaign-highlight-top"><span>Wellness · Ambassadorship</span></div>
+    <h4>Fekomi</h4>
+    <p>I joined Fekomi as a brand ambassador, in a signing officially announced by the company.</p>
+    <dl><div><dt>Format</dt><dd>Brand ambassador signing</dd></div><div><dt>Evidence</dt><dd>Official brand announcement</dd></div></dl>
+    <a href="https://fekomiherbals.com/2023/06/13/meet-fekomi-herbals-newly-signed-ambassadors/" target="_blank" rel="noopener noreferrer">Read official announcement</a>
+   </article>
+  </div>
+ </section>
+ <section class="brand-group" aria-labelledby="endorsement-heading"><header class="brand-group-head"><h3 id="endorsement-heading">Endorsements &amp; ambassador signings</h3></header><div class="brand-wall endorsements"></div></section>
+ <section class="brand-group" aria-labelledby="campaign-heading"><header class="brand-group-head"><h3 id="campaign-heading">Promotional campaigns</h3></header><div class="brand-wall campaigns"></div></section>
+ <section class="brand-group" aria-labelledby="editorial-heading"><header class="brand-group-head"><h3 id="editorial-heading">International editorial feature</h3></header><div class="brand-wall editorial"></div></section>
+</section>
+<dialog class="brand-dialog" aria-labelledby="brand-dialog-name"><div class="brand-dialog-inner"><div class="brand-dialog-top"><span class="brand-dialog-kind"></span><button class="brand-close" type="button" aria-label="Close brand details">×</button></div><h3 id="brand-dialog-name" class="brand-dialog-name"></h3><p class="brand-dialog-description"></p><img class="brand-dialog-media" alt="" hidden><a class="brand-proof" target="_blank" rel="noopener noreferrer">Read source</a></div></dialog>
+<section class="growth" id="partnerships" aria-labelledby="growth-title">
+ <div class="growth-inner">
+  <header class="growth-head"><div><p class="growth-label">Why work with me?</p><h2 id="growth-title">Make your brand<br><em>part of the story.</em></h2></div><p>People come for my conversations. Let’s give them a reason to discover your business, too.</p></header>
+  <div class="growth-grid">
+   <div class="growth-step"><h3>Get discovered.</h3><p>I introduce your brand through the lifestyle interviews and content my audience already comes to watch.</p></div>
+   <div class="growth-step"><h3>Show it in real life.</h3><p>I can visit your space, try your product or tell the story behind your business. Let’s show people what makes it worth their attention.</p></div>
+   <div class="growth-step"><h3>Reach beyond borders.</h3><p>Even when I can’t visit your business in person, I can create and share promotional content remotely, bringing your brand to my audience across different markets.</p></div>
+   <div class="growth-step"><h3>Give people a next step.</h3><p>We can direct viewers to your shop, website or social page, then keep the conversation going through a multi-platform campaign or ambassador partnership.</p></div>
+  </div>
+  <div class="growth-proof">
+   <aside class="growth-milestone">
+    <p class="growth-label">When the world took notice</p><h3>The Snoop Dogg<br><em>effect.</em></h3>
+    <p>My early videos caught the attention of Snoop Dogg and Tunde Ednut, who shared them with their audiences. Those reposts helped bring my work into the mainstream.</p>
+    <a class="growth-source" href="https://en.wikipedia.org/wiki/Egungun_of_Lagos" target="_blank" rel="noopener noreferrer">Read my Wikipedia biography</a>
+   </aside>
+   <div class="growth-brief">
+    <h3>Let's start with your goal.</h3>
+    <p>Whether you’re launching a product, opening a store or planning a long-term partnership, let’s choose the format and platforms that fit your campaign.</p>
+    <p class="growth-measure"><strong>What to track:</strong> reach, views, engagement and link clicks, where available. Use a campaign link or promo code to measure customer response. Results vary by campaign.</p>
+    <div class="growth-actions"><a class="growth-button" href="#bookings">Discuss a campaign</a><a class="growth-button secondary" href="#ratecard">Explore rates</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="rates" id="ratecard" aria-labelledby="rate-title">
+ <header class="rate-head"><h2 id="rate-title">Rate <span>Card.</span></h2></header>
+ <div class="rate-currencies"><p class="rate-currency-name" aria-live="polite">US Dollar</p><div class="rate-switch" role="group" aria-label="Select currency"><button type="button" data-currency="USD" aria-label="US Dollar (USD)" aria-pressed="true">USD</button><button type="button" data-currency="QAR" aria-label="Qatari Riyal (QAR)" aria-pressed="false">QAR</button><button type="button" data-currency="AED" aria-label="UAE Dirham (AED)" aria-pressed="false">AED</button></div></div>
+ <div class="rate-grid">
+  <div class="rate-column"><section class="rate-section" aria-labelledby="rate-single-title"><h3 id="rate-single-title">Single Platforms</h3><div class="rate-lines rate-singles"></div></section></div>
+  <div class="rate-column"><section class="rate-section" aria-labelledby="rate-package-title"><h3 id="rate-package-title">Brand Ambassador Packages</h3><div class="rate-lines rate-packages"></div></section><section class="rate-section" aria-labelledby="rate-appearance-title"><h3 id="rate-appearance-title">Show Appearance</h3><div class="rate-lines rate-appearance-list"></div></section></div>
+ </div>
+ <footer class="rate-foot"><p>Ambassador prices are package totals.</p><a class="media-kit-download" href="Egungun-of-Lagos-Media-Kit.pdf?v=20261227kit2" download><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="kit-arrow" d="M12 2v13m-5-5 5 5 5-5"/><path d="M3 16v4h18v-4"/></svg>Download media kit (PDF)</a></footer>
+</section>
+<section id="finale" class="finale" aria-labelledby="finale-title">
+ <div class="finale-track">
+  <div class="finale-stage">
+
+   <div class="finale-frame" aria-hidden="true"></div>
+   <div class="finale-image"><div class="finale-ring" aria-hidden="true"></div><img src="assets/portrait-closing.webp" loading="lazy" decoding="async" alt="Egungun of Lagos smiling in a black formal jacket"></div>
+   <canvas class="finale-particles" aria-hidden="true"></canvas>
+   <div class="finale-title"><h2 id="finale-title">LET'S MAKE IT <em>MASSIVE.</em></h2><a class="finale-cta" href="#bookings">Booking &amp; contact </a></div>
+  </div>
+ </div>
+ <footer class="finale-contact" id="bookings" aria-labelledby="booking-title">
+  <div class="finale-contact-head"><p class="mono">Bookings &amp; partnerships</p><h3 id="booking-title">LET'S CONNECT.</h3></div>
+  <div class="finale-links">
+   <div class="finale-direct">
+    <a href="tel:+97451120017"><span class="mono">Qatar / Call</span><strong>+974 5112 0017</strong></a>
+    <a href="tel:+2348149169101"><span class="mono">Nigeria / Call</span><strong>+234 814 916 9101</strong></a>
+    <a href="mailto:egungunoflagos@gmail.com"><span class="mono">Email / Representation</span><strong>egungunoflagos@gmail.com</strong></a>
+   </div>
+   <nav class="finale-socials" aria-label="Official social media">
+    <a href="https://instagram.com/_egungun" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>@_egungun</small></a>
+    <a href="https://tiktok.com/@_egungunnn" target="_blank" rel="noopener noreferrer"><span>TikTok</span><small>@_egungunnn</small></a>
+    <a href="https://facebook.com/egunguncomic/" target="_blank" rel="noopener noreferrer"><span>Facebook</span><small>Egungun Comic</small></a>
+    <a href="https://youtube.com/@EgungunOfLagos" target="_blank" rel="noopener noreferrer"><span>YouTube</span><small>@EgungunOfLagos</small></a>
+    <a href="https://snapchat.com/t/DswsNu04" target="_blank" rel="noopener noreferrer"><span>Snapchat</span><small>@egungun00</small></a>
+   </nav>
+  </div>
+  <div class="finale-footer"><a class="media-kit-download" href="Egungun-of-Lagos-Media-Kit.pdf?v=20261227kit2" download><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="kit-arrow" d="M12 2v13m-5-5 5 5 5-5"/><path d="M3 16v4h18v-4"/></svg>Download media kit (PDF)</a></div>
+ </footer>
+</section>
+<nav class="section-menu" aria-label="Portfolio navigation">
+  <div class="section-menu-panel" id="section-menu-panel" hidden>
+    <a href="#opening">Opening</a>
+    <a href="#impact">Impact</a>
+    <a href="#global">Global reach</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#brands">Brands</a>
+    <a href="#partnerships">Partnerships</a>
+    <a href="#ratecard">Rate card</a>
+    <a href="#bookings">Contact</a>
+    <a href="Egungun-of-Lagos-Media-Kit.pdf?v=20261227kit2" class="media-kit-download" download><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="kit-arrow" d="M12 2v13m-5-5 5 5 5-5"/><path d="M3 16v4h18v-4"/></svg>Media kit (PDF)</a>
+  </div>
+  <button class="section-menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu-panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Sections</button>
+</nav>
+<script>
+// The original fracture sound is enabled by default; no visible sound control.
+// Audio may only become available after a trusted user gesture.
+(() => {
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let ctx=null,buffer=null,decoding=null,played=false,armed=false,progress=0,last=0;
+ const audioBytes=location.protocol==='file:'?Promise.resolve(null):fetch('assets/shatter-sound.mp3',{cache:'force-cache'})
+  .then(r=>{if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer()}).catch(()=>null);
+ const canPlay=()=>armed&&!played&&progress>=.055&&progress<.55&&!reduced.matches&&!document.hidden;
+ function playIfReady(){
+  if(!canPlay()||!buffer||!ctx||ctx.state!=='running')return;
+  try{
+   const source=ctx.createBufferSource(),gain=ctx.createGain();
+   source.buffer=buffer;gain.gain.value=.35;source.connect(gain).connect(ctx.destination);
+   source.start();played=true;
+  }catch{}
+ }
+ function unlock(){
+  if(reduced.matches)return;
+  try{
+   ctx??=new AudioCtx();
+   if(ctx.state!=='running')ctx.resume().then(playIfReady).catch(()=>{});
+   if(!decoding)decoding=audioBytes.then(bytes=>bytes?ctx.decodeAudioData(bytes):null)
+    .then(b=>{buffer=b;playIfReady()}).catch(()=>{decoding=null});
+   playIfReady();
+  }catch{}
+ }
+ const gestures=['pointerdown','pointerup','touchstart','touchend','click','keydown'];
+ gestures.forEach(type=>window.addEventListener(type,e=>{if(e.isTrusted)unlock()},{capture:true,passive:true}));
+ window.addEventListener('portrait-progress',e=>{
+  progress=Number(e.detail);
+  if(progress<.025){played=false;armed=false}
+  if(last<.055&&progress>=.055&&progress<.55&&!played){armed=true;unlock()}
+  if(progress>=.55)armed=false;
+  playIfReady();last=progress;
+ });
+})();
+</script>
+
+<script>
+(() => {
+const scene=document.querySelector('.scene'),track=document.querySelector('.track'),hero=document.querySelector('.hero'),title=document.querySelector('.title-block'),portrait=document.querySelector('.portrait-wrap'),origin=document.querySelector('.origin'),originCopy=document.querySelector('.origin-copy'),originPhoto=document.querySelector('.origin img'),replay=document.querySelector('.replay'),portraitImage=document.querySelector('.portrait');
+let speed=0, targetSpeed=0, impulse=0, lastScroll=0, lastScrollTime=performance.now(), touching=false, mouseMode=false;
+let motion=!matchMedia('(prefers-reduced-motion: reduce)').matches, cursorX=0,cursorY=0,targetX=0,targetY=0,p=0,desiredP=0,raf=0,visible=true,openingVisible=true;
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+const mobile=()=>innerWidth<=700;
+// Keep the native touch scroll pipeline and the low-power fracture path separate from desktop.
+const touchDevice=()=>matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0||mobile();
+let measuredY=-1;
+const light=touchDevice()||new URLSearchParams(location.search).get('motion')==='lite';
+document.documentElement.classList.toggle('phone-motion',light);
+const kineticFold=window.createPortraitFold(portraitImage,portrait);
+// Native momentum controls the page; only the visual scene has a damped, elastic follow-through.
+function phoneRequest(){if(light&&!raf)raf=requestAnimationFrame(phoneTick)}
+function phoneTick(){
+  raf=0;
+  if(!visible)return;
+  if(Math.abs(window.scrollY-measuredY)>.25)measure();
+  if(!openingVisible)return;
+  if(!motion){p=desiredP;paint();return}
+  const delta=desiredP-p;
+  p+=delta*.70;if(Math.abs(delta)<.0015||desiredP>=.995||desiredP<=.0015)p=desiredP;
+  cursorX+=(targetX-cursorX)*.28;cursorY+=(targetY-cursorY)*.28;
+  speed+=(targetSpeed-speed)*.30;targetSpeed*=.68;impulse*=.78;
+  paint();
+  if(Math.abs(desiredP-p)>.0015||Math.abs(cursorX-targetX)>.008||Math.abs(cursorY-targetY)>.008||Math.abs(speed)>.012||impulse>.012)phoneRequest();
+}
+
+function measure(){
+  measuredY=window.scrollY;const wasOpening=openingVisible,bounds=track.getBoundingClientRect();openingVisible=bounds.top<innerHeight&&bounds.bottom>0;if(light)scene.classList.toggle('mobile-active',openingVisible);const next=clamp(-bounds.top/Math.max(1,track.offsetHeight-scene.offsetHeight));
+  const now=performance.now(),dy=next-lastScroll,dt=Math.max(12,now-lastScrollTime);
+  if(motion&&Math.abs(dy)>.0001){targetSpeed=clamp(dy*850/dt,-1,1);impulse=Math.max(impulse,Math.min(1,Math.abs(targetSpeed)*.9));}
+  lastScroll=next;lastScrollTime=now;desiredP=next;if(!openingVisible||next===0)p=next;
+  if(!motion||(!openingVisible&&wasOpening)){p=desiredP;paint()}
+}
+function syncMotion(){document.body.classList.toggle('motion-off',!motion);if(!motion){p=desiredP;cursorX=cursorY=0;paint()}}
+function paint(){
+  window.dispatchEvent(new CustomEvent('portrait-progress',{detail:p}));
+  const lift=smooth(p/.65),wipe=smooth((p-.57)/.40),open=wipe>.96;
+  // Perspective fades before the fracture starts, keeping the shard origin aligned.
+  const depth=motion&&mouseMode&&!touching?1-smooth((p-.012)/(light?.028:.058)):0;
+  scene.style.setProperty("--light-x", (cursorX*scene.clientWidth*.38)+"px");
+  scene.style.setProperty("--light-y", (cursorY*scene.clientHeight*.38)+"px");
+  scene.style.setProperty("--light-strength",depth.toFixed(3));
+  scene.style.setProperty("--hero-swipe", (motion?(speed*14+cursorX*(12+depth*18)):0)+"px");
+  let scale=1+(mobile()?.23:.27)*lift+impulse*.06;
+  const x=(mobile()?-3:-16)*lift;const angle=motion?-3*lift+cursorX*3.2+speed*(light?2.1:3.8):0;
+  portrait.style.transform='translateY(-50%) translate3d('+ (motion?(cursorX*(touching?22:13+depth*34) + x - speed*22):0) +'px,'+(motion?(-lift*15 + cursorY*(touching?19:11+depth*22) - speed*30):0)+'px,0) scale('+(motion?scale:1)+') rotate('+angle+'deg)'+(depth>.001?' perspective(1000px) rotateY('+(-cursorX*11*depth)+'deg) rotateX('+(cursorY*8*depth)+'deg)':'');
+  hero.style.transform=motion?'scale('+(1+lift*.025+impulse*.008)+')':'none';
+  hero.style.opacity=String(1-wipe*.89);
+  title.style.opacity=String(1-smooth((p-.09)/.42));
+  title.style.transform=(mobile()?'':'translateY(-50%) ')+'translate3d('+((mobile()?-15:-70)*lift-speed*(mobile()?3:17))+'px,'+(motion?-lift*16-speed*10:0)+'px,0)';
+  origin.style.transform='translateY('+((1-wipe)*105)+'%)';
+  originCopy.style.transform='translate3d('+((1-wipe)*-26)+'px,'+((1-wipe)*80+(motion?speed*-12:0))+'px,0)';
+  const reveal=smooth((p-.66)/.34);
+  originPhoto.style.opacity=motion?String(reveal):'1';
+  originPhoto.style.transform=motion?'translate3d('+((1-reveal)*13+cursorX*1.6)+'%, '+((1-reveal)*6+cursorY*1.2-speed*1.5)+'%,0) scale('+(1.16-.16*reveal)+')':'none';
+  scene.classList.toggle('origin-on',open);
+  if(origin.inert===open){origin.inert=!open;origin.setAttribute('aria-hidden',String(!open));}
+  kineticFold.paint(clamp((p-.04)/.61),motion);
+}
+function desktopRequest(){if(!light&&!raf&&visible)raf=requestAnimationFrame(loop)}
+function requestScene(){if(light)phoneRequest();else desktopRequest()}
+function loop(){
+  raf=0;
+  if(!visible)return;
+  if(!openingVisible)return;
+  if(!motion){p=desiredP;paint();return}
+  p+=(desiredP-p)*.46;
+  if(Math.abs(desiredP-p)<.0015)p=desiredP;
+  cursorX+=(targetX-cursorX)*.12;cursorY+=(targetY-cursorY)*.12;
+  speed+=(targetSpeed-speed)*.23;targetSpeed*=.79;impulse*=.88;
+  paint();
+  if(Math.abs(desiredP-p)>.0015||Math.abs(cursorX-targetX)>.006||Math.abs(cursorY-targetY)>.006||Math.abs(speed)>.012||impulse>.012||Math.abs(targetSpeed)>.012)desktopRequest();
+}
+let guided=0;function cancelGuide(){if(guided){cancelAnimationFrame(guided);guided=0}}
+function go(end){cancelGuide();const dest=end?track.offsetTop+track.offsetHeight-scene.offsetHeight:0;if(light||!motion){window.scrollTo({top:dest,behavior:motion?'smooth':'instant'});return}const start=scrollY,begin=performance.now(),duration=end?2350:850;function step(t){const q=clamp((t-begin)/duration),ease=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;window.scrollTo({top:start+(dest-start)*ease,behavior:'instant'});guided=q<1?requestAnimationFrame(step):0}guided=requestAnimationFrame(step)}
+window.addEventListener('wheel',cancelGuide,{passive:true});window.addEventListener('touchstart',cancelGuide,{passive:true});window.addEventListener('keydown',cancelGuide);
+replay.addEventListener('click',()=>go(false));
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{motion=!e.matches;syncMotion();requestScene()});
+scene.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!motion)return;mouseMode=true;scene.classList.add('cursor-engaged');targetX=clamp((e.clientX/innerWidth-.5)*2,-1,1);targetY=clamp((e.clientY/innerHeight-.5)*2,-1,1);requestScene()},{passive:true});
+scene.addEventListener('pointerleave',()=>{scene.classList.remove('cursor-engaged');if(!touching)targetX=targetY=0;requestScene()},{passive:true});
+let touchPoint=null;
+function touchPosition(e){const t=e.touches[0];if(!t)return;mouseMode=false;scene.classList.remove('cursor-engaged');
+  if(light){
+    if(e.type==='touchstart'||!touchPoint){touchPoint={x:t.clientX,y:t.clientY};touching=true;return}
+    const dx=t.clientX-touchPoint.x,dy=t.clientY-touchPoint.y;
+    touchPoint={x:t.clientX,y:t.clientY};
+    touching=true;targetX=clamp(dx/38,-.55,.55);targetY=clamp(dy/44,-.48,.48);
+    impulse=Math.max(impulse,Math.min(.55,Math.hypot(dx,dy)/90));phoneRequest();return;
+  }touching=true;const nextX=(t.clientX/innerWidth-.5)*2,nextY=(t.clientY/innerHeight-.5)*2;impulse=Math.max(impulse,Math.min(.85,Math.hypot(nextX-targetX,nextY-targetY)*3));targetX=nextX;targetY=nextY;requestScene();}
+scene.addEventListener('touchstart',touchPosition,{passive:true});
+scene.addEventListener('touchmove',touchPosition,{passive:true});
+const release=()=>{touching=false;touchPoint=null;targetX=targetY=0;requestScene()};
+scene.addEventListener('touchend',release,{passive:true});
+scene.addEventListener('touchcancel',release,{passive:true});
+window.addEventListener('scroll',light?phoneRequest:()=>{measure();desktopRequest()},{passive:true});
+window.addEventListener('resize',()=>{if(light){kineticFold.resize();measuredY=-1;phoneRequest()}else{measure();desktopRequest()}});
+document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible){measure();requestScene()}});
+
+measure();syncMotion();paint();if(light){kineticFold.resize();phoneRequest()}else desktopRequest();
+})();
+</script>
+
+<script src="assets/portfolio.js" defer></script>
+<script src="assets/featured.js" defer></script>
+<script src="assets/brands.js" defer></script>
+<script src="assets/ratecard.js" defer></script>
+<script src="assets/finale.js" defer></script>
+<script src="assets/section-menu.js" defer></script>
+<script src="assets/global-audience.js" defer></script>
+<script src="assets/puzzle-scroll.js" defer></script>
+</body>
+</html>
